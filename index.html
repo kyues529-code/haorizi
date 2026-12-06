@@ -1,0 +1,2980 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="沿着家电棋盘走过1984年、1999年与2012年的客厅。">
+  <title>好日子往前走</title>
+  <link rel="icon" href="assets/media/2aed3362b6dee413.png">
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #4b260f;
+  --wordmark-red: #8a2d13;
+  --paper: #fae8c1;
+  --ui: "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --serif: "Songti SC","Noto Serif SC",STSong,SimSun,serif;
+  --paper-grain: url("assets/media/c4587641bfb303a8.png");
+}
+*,*::before,*::after { box-sizing: border-box; }
+body { margin:0; min-width:0; min-height:100vh; color:var(--ink); font-family:var(--ui); background: radial-gradient(ellipse at 51% 49%,#fff1ce44 32%,#f6ce8d33 100%), var(--paper-grain) repeat, var(--paper); }
+button { font:inherit; color:inherit; cursor:pointer; }
+button:focus-visible { outline:3px solid #783511; outline-offset:4px; }
+button:disabled { cursor:wait; }
+[hidden] { display:none !important; }
+.header { display:flex; justify-content:space-between; align-items:center; min-height:89px; padding: 12px 24px 12px clamp(28px,7.42vw,114px); gap:18px; position:relative; isolation:isolate; }
+.header::before { content:""; position:absolute; inset:0 auto auto 0; width:111px; height:85px; z-index:-1; background:url("assets/media/489259341ad8e0f7.png") left top/contain no-repeat; mix-blend-mode:multiply; mask-image:linear-gradient(105deg,#000 50%,transparent 99%); opacity:.91; pointer-events:none; }
+h1 { margin:0; display:flex; min-width:0; }
+h1 img { display:block; width:clamp(225px,23vw,354px); height:auto; }
+.badges { display:flex; gap:20px; flex-shrink:0; }
+.badge { display:flex; align-items:center; justify-content:center; gap:13px; height:57px; padding:0 25px; border-radius:40px; color:#fff9e9; font:700 24px/1 var(--serif); white-space:nowrap; border:1px solid #fff6c2a6; box-shadow:inset 0 1px 5px #fff9cc57,inset 0 -2px 5px #643b0c35,0 2px 3px #674b202c; text-shadow:0 1px 2px #68462390; }
+.badge-year { min-width:327px; background:radial-gradient(ellipse at 42% 10%,#a3a05270,transparent 85%),linear-gradient(115deg,#7b783c,#9c954d 55%,#757337); }
+.badge-coins { min-width:261px; background:linear-gradient(178deg,#f87c23,#e9640d 65%,#dc5807); }
+.badge strong { font:700 44px/.95 "Times New Roman",var(--serif); font-variant-numeric:lining-nums tabular-nums; }
+.badge-copy { display:inline-flex; align-items:baseline; gap:.42em; }
+.badge .badge-copy { font-family:var(--ui); font-weight:750; }
+.badge img { width:36px; height:35px; object-fit:contain; }
+.board-scroll { overflow-x:auto; padding-inline:24px; }
+.board { --pad:12px; --corner-arrow-width:27px; --side-inset:calc(var(--pad) + (100% - 2 * var(--pad) - 16px) * .008223685); --side-center:calc(var(--pad) + (100% - 2 * var(--pad) - 16px) * .08223685); --row:104px; --mid-gap:6px; --side-gap:12px; --side-top:13px; --side-bottom:28px; width:min(1256px,100%); margin-inline:auto; padding:var(--pad); position:relative; isolation:isolate; border:1px solid #747849; border-radius:43px; display:grid; grid-template-columns:minmax(0,200fr) minmax(0,816fr) minmax(0,200fr); grid-template-rows:var(--row) auto var(--row); gap:var(--mid-gap) 8px; background:radial-gradient(ellipse at 50% 12%,#c3ba81ba,transparent 48%),radial-gradient(ellipse at 50% 88%,#82925d90,transparent 58%),linear-gradient(120deg,#a6a66f,#b3b379 55%,#9ba369); box-shadow:inset 0 0 0 3px #e9da8e85,inset 0 0 0 5px #7e84538b,inset 0 0 18px #61663b65,0 2px 4px #a2733330; }
+.board::before { content:""; position:absolute; inset:4px; border-radius:39px; background:var(--paper-grain) repeat; mix-blend-mode:multiply; opacity:.23; pointer-events:none; }
+.room { grid-area:2/2; position:relative; min-width:0; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:#be8452; }
+.room::after { content:""; position:absolute; inset:0; border:1.5px solid #fff4d7; border-radius:inherit; pointer-events:none; }
+.room > img { display:block; width:100%; height:100%; object-fit:cover; }
+.room-retry { position:absolute; left:50%; top:52%; translate:-50% -50%; padding:10px 18px; border:1px solid #84521c; border-radius:10px; background:#ffeac0; }
+.tiles { display:contents; }
+.tile { list-style:none; position:relative; grid-area:var(--area); min-width:0; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:1px; color:#552709; font:800 clamp(17px,2.12vw,32px)/1.09 var(--serif); border:2px solid #5b371a; border-radius:20px; background:radial-gradient(ellipse at 55% 46%,#fff5d765,transparent 82%),var(--paper-grain) repeat; box-shadow:0 2px 4px #4827085e,inset 0 0 12px #d59c3459,inset 0 1px 1px #fff6da; white-space:nowrap; }
+.tile img { width:clamp(34px,4.4vw,68px); height:clamp(31px,3.15vw,48px); object-fit:contain; pointer-events:none; }
+.tile:is([data-type="chance"],[data-type="event"],[data-type="home"],[data-type="start_finish"]) img { width:clamp(32px,3.8vw,58px); }
+.tile[data-type="start_finish"] { border-color:#fff2bd; box-shadow:0 0 12px #ffbf54d0,0 2px 3px #3f280e64,inset 0 0 0 3px #e68530; }
+.tile[data-type="start_finish"]::after { content:""; position:absolute; inset:1px; border:5px dashed #b44e17; border-radius:16px; pointer-events:none; opacity:.78; }
+.tile[data-edge="left"],.tile[data-edge="right"] { border-color:#4e532c; gap:5px; }
+.tile[data-edge="left"] img,.tile[data-edge="right"] img { width:clamp(36px,5.2vw,80px); height:clamp(35px,3.8vw,58px); }
+.tile:is([data-type="home"], [data-type="start_finish"]) {
+  --home-hint-clearance:15px;
+  background:linear-gradient(#f7cf9dbd,#f2ba7caf),var(--paper-grain) repeat;
+}
+.tile .home-tile-hint {
+  position:absolute;
+  right:8px;
+  bottom:6px;
+  color:#614329;
+  font:500 clamp(7px,1.2dvh,9px)/1.1 var(--ui);
+  letter-spacing:0;
+  pointer-events:none;
+}
+.tile[data-type="start_finish"] .home-tile-hint {
+  right:10px;
+  bottom:9px;
+}
+@media (min-width:768px) and (max-height:630px) {
+  .tile .home-tile-hint {
+    right:6px;
+    letter-spacing:-.04em;
+  }
+}
+.tile .home-film-corner {
+  position:absolute;
+  top:0;
+  right:0;
+  z-index:1;
+  display:grid;
+  place-items:start end;
+  width:clamp(25px,3.2vw,45px);
+  aspect-ratio:1;
+  border-radius:0 17px 0 0;
+  background:linear-gradient(135deg,#8f302b,#68251e);
+  clip-path:polygon(0 0,100% 0,100% 100%);
+  pointer-events:none;
+}
+.home-film-corner::before {
+  content:"";
+  width:40%;
+  aspect-ratio:1.25;
+  margin:12% 12% 0 0;
+  background:repeating-linear-gradient(transparent 0 2px,#fbe6b3 2px 3px)
+      left/2px 100% no-repeat,
+    repeating-linear-gradient(transparent 0 2px,#fbe6b3 2px 3px)
+      right/2px 100% no-repeat;
+  border:1px solid #fbe6b3;
+}
+.home-film-corner::after {
+  content:"";
+  position:absolute;
+  left:68%;
+  top:28%;
+  width:14%;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  background:#fbe6b3;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.tile.current { outline:3px solid #fc9729; outline-offset:-4px; }
+.tile.current::before { content:""; position:absolute; top:11px; right:12px; width:13px; height:13px; border-radius:50%; background:#b94612; border:2px solid #fff8ca; box-shadow:0 0 8px #ff8b26; }
+.edge-track { position:absolute; display:grid; gap:2px; pointer-events:none; z-index:2; inset-inline:calc(var(--pad) + 24px); height:var(--row); }
+.edge-track.top { top:var(--pad); grid-template-columns:repeat(5,minmax(0,1fr)); }
+.edge-track.bottom { bottom:var(--pad); grid-template-columns:repeat(4,minmax(0,1fr)); }
+.edge-track.side { top:calc(var(--pad) + var(--row) + var(--mid-gap) + var(--side-top)); bottom:calc(var(--pad) + var(--row) + var(--mid-gap) + var(--side-bottom)); height:auto; width:calc((100% - 2 * var(--pad) - 16px) * .14802633); inset-inline:auto; gap:var(--side-gap); grid-template-rows:repeat(2,minmax(0,1fr)); }
+.edge-track.left { left:var(--side-inset); }
+.edge-track.right { right:var(--side-inset); }
+.edge-track .tile { pointer-events:auto; }
+.edge-track .tile:not(:last-child) .step-arrow { display:block; }
+.step-arrow { --angle:0deg; display:none; position:absolute; z-index:3; width:27px; height:25px; position:absolute; right:-15px; top:50%; transform:translateY(-50%) rotate(var(--angle)); pointer-events:none; filter:drop-shadow(0 0 4px #ffcf69); }
+.step-arrow::before,.step-arrow::after { content:""; position:absolute; inset:0; clip-path:polygon(0 30%,43% 30%,43% 0,100% 50%,43% 100%,43% 70%,0 70%); background:#fff8e2; }
+.step-arrow::after { inset:4px; background:#aa742b; }
+.bottom .step-arrow { --angle:180deg; }
+.edge-track.side .step-arrow { top:auto; right:auto; left:50%; bottom:-20px; transform:translateX(-50%) rotate(var(--angle)); }
+.edge-track.right .step-arrow { --angle:90deg; }
+.edge-track.left .step-arrow { --angle:-90deg; }
+.corner.step-arrow {
+  position:absolute;
+  display:block;
+  top:auto;
+  right:auto;
+  left:auto;
+  z-index:3;
+  transform:translateY(-50%) rotate(var(--angle));
+}
+.corner.tr, .corner.tl { top:calc(var(--pad) + var(--row) + var(--mid-gap) + var(--side-top) / 2); }
+.corner.br, .corner.bl { top:calc(100% - var(--pad) - var(--row) - var(--mid-gap) - var(--side-bottom) / 2); }
+.corner.tr, .corner.br { right:calc(var(--side-center) - var(--corner-arrow-width) / 2); --angle:90deg; }
+.corner.tl, .corner.bl { left:calc(var(--side-center) - var(--corner-arrow-width) / 2); --angle:-90deg; }
+.controls { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; padding:20px 32px 14px; gap:0 10px; }
+.secondary-controls { display:flex; gap:20px; }
+.secondary { display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:56px; padding:0 25px; font-size:22px; font-weight:750; color:#271b09; white-space:nowrap; border:1px solid #ba9e65; border-radius:19px; background:linear-gradient(#fff1c240,#e8b65c30),var(--paper-grain); box-shadow:0 3px 5px #87571930,inset 0 1px #fff6d8; }
+.secondary img { width:34px; height:30px; object-fit:contain; }
+.roll { grid-column:2; display:flex; align-items:center; justify-content:center; gap:14px; width:min(486px,36vw); height:98px; border-radius:55px; border:1px solid #fff1b2; background:linear-gradient(180deg,#ff8b35 0%,#f66c0b 48%,#e25302 94%); box-shadow:inset 0 0 0 2px #ffb069,inset 0 6px 14px #fc993960,inset 0 -6px 8px #ba430b9f,0 4px 6px #a1611b41; color:#fffdf0; font-size:46px; font-weight:800; text-shadow:0 2px 1px #a63d0b79; }
+.roll img { width:72px; height:72px; object-fit:contain; }
+.roll:hover { filter:brightness(1.035); }
+.roll:active { translate:0 1px; }
+.roll:disabled:not([data-finished]) img { animation:dice .26s alternate infinite ease-in-out; }
+@keyframes dice { to { transform:rotate(23deg) translateY(-3px); } }
+.note { grid-column:1/-1; margin:-5px 0 0; font:600 16px/1.5 var(--serif); letter-spacing:.06em; }
+.sr-only { position:absolute; width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+.panel { width:min(460px,calc(100% - 32px)); padding:21px; border:2px solid #815625; border-radius:21px; color:var(--ink); background:var(--paper-grain) repeat,#ffeac6; box-shadow:0 14px 55px #4227156b; }
+.panel::backdrop { background:#39220a66; }
+.panel-head { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+.panel h2 { margin:0; font:800 28px/1.2 var(--serif); }
+.panel-close { min-width:44px; min-height:44px; padding:0; background:#fff0ce; border:1px solid #ad8650; border-radius:50%; font-size:25px; }
+.panel-content { font-size:16px; line-height:1.65; max-height:50vh; overflow:auto; }
+.panel-content ul { padding-inline-start:22px; }
+.panel-content li { margin-block:8px; }
+.panel-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
+.panel-actions button { min-height:44px; padding:8px 16px; border:1px solid #9c6e38; border-radius:11px; font-weight:700; background:#f6dbab; }
+.panel-actions button.primary { color:#fffaf3; background:#a74815; border-color:#a74815; }
+.panel-actions button:disabled { opacity:.65; cursor:default; }
+@media(max-width:1279px){
+  .header { padding-inline:45px 20px; min-height:76px; }
+  .header::before { width:68px; height:59px; }
+  .badges { gap:10px; }
+  .badge { height:47px; padding-inline:17px; min-width:0; font-size:19px; gap:9px; }
+  .badge strong { font-size:35px; }
+  .board { --row:clamp(73px,7vw,95px); --side-top:10px; --side-bottom:20px; }
+  .controls { padding-inline:24px; }
+  .secondary-controls { gap:9px; }
+  .secondary { font-size:17px; padding-inline:13px; gap:7px; min-height:48px; }
+  .secondary img { width:27px; }
+  .roll { height:80px; font-size:35px; }
+  .roll img { width:57px; height:57px; }
+  .note { margin-top:4px; }
+}
+@media(max-width:767px){
+  .header { padding:10px 14px; gap:7px; flex-wrap:wrap; }
+  .header::before { display:none; }
+  h1 img { width:min(220px,63vw); }
+  .badges { max-width:100%; flex-wrap:wrap; }
+  .badge { height:34px; padding-inline:11px; font-size:14px; }
+  .badge strong { font-size:25px; }
+  .badge img { width:21px; height:19px; }
+  .board-scroll { padding-inline:12px; }
+  .board { min-width:680px; --row:70px; --pad:8px; --side-top:8px; --side-bottom:16px; --side-gap:8px; border-radius:30px; }
+  .edge-track { inset-inline:calc(var(--pad) + 15px); }
+  .tile { border-radius:14px; }
+  .tile[data-type="start_finish"]::after { border-width:3px; border-radius:11px; }
+  .board { --corner-arrow-width:23px; }
+  .controls { display:flex; flex-direction:column; align-items:center; gap:11px; padding:14px 12px; }
+  .roll { order:-1; width:min(280px,88%); height:62px; font-size:29px; }
+  .roll img { width:44px; height:44px; }
+  .note { font-size:13px; }
+  .step-arrow { width:23px; height:20px; right:-12px; }
+  .edge-track.side .step-arrow { bottom:-15px; }
+}
+@media(prefers-reduced-motion:reduce){ *,*::before,*::after { animation-duration:0s !important; scroll-behavior:auto !important; } }
+.edge-track { margin:0; padding:0; list-style:none; }
+.edge-track:not(.side) { grid-template-rows:minmax(0,1fr); }
+.edge-track:not(.side) .tile { grid-column:var(--slot); grid-row:1; }
+.edge-track:not(.side) .tile > img { min-height:0; }
+.edge-track.side .tile { grid-column:1; grid-row:var(--slot); }
+.bottom .step-arrow { right:auto; left:-15px; }
+.edge-track.left .step-arrow { top:-20px; bottom:auto; }
+@media(max-width:767px){
+  .bottom .step-arrow { left:-12px; }
+  .edge-track.left .step-arrow { top:-15px; }
+}
+
+.story-dialog {
+  --story-ink: #422414;
+  --story-accent: #8a2d13;
+  --story-dash: #ad7950;
+  --story-paper: #faebcb;
+  box-sizing: border-box;
+  width: min(820px, calc(100% - 32px));
+  height: min(380px, calc(100vh - 32px));
+  height: min(380px, calc(100dvh - 32px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  color: var(--story-ink);
+  background: transparent;
+  overflow: hidden;
+  filter: drop-shadow(0 14px 26px rgb(43 25 12 / 44%));
+}
+.story-dialog[data-kind="event"] {
+  --story-accent: #4e592f;
+  --story-dash: #919261;
+  --story-paper: #f5ecd1;
+}
+.story-dialog::backdrop { background: rgb(48 32 21 / 44%); }
+
+.story-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(140px, 24vw, 186px);
+  align-items: stretch;
+  column-gap: 24px;
+  height: 100%;
+  padding: 30px clamp(42px, 5vw, 54px) 26px;
+}
+.story-card::before,
+.story-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.story-card::before {
+  inset: 0;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 45% 38%, rgb(255 251 232 / 56%), transparent 68%),
+    linear-gradient(109deg, #cc9f69 0%, transparent 10% 84%, #b78d63 100%),
+    var(--story-paper);
+  clip-path: polygon(
+    .5% 4%, 2% 1.5%, 11% 1%, 17% 1.7%, 26% .7%, 38% 1.2%, 46% .3%,
+    57% 1%, 72% .7%, 82% 1.2%, 89% .7%, 95.4% 1.5%, 99% 5%, 99.7% 20%,
+    99.3% 34%, 100% 62%, 99.5% 90%, 98% 96%, 95% 98.5%, 88% 98.7%,
+    80% 98%, 68% 99.4%, 58% 98.6%, 47% 99.1%, 38% 98.7%, 29% 99.4%,
+    17% 98.5%, 9% 99%, 3% 98%, 1% 94%, .5% 78%, .9% 58%, .2% 32%
+  );
+}
+.story-card::after {
+  inset: 9px;
+  border-radius: 11px;
+  opacity: .21;
+  mix-blend-mode: multiply;
+  background: var(--paper-grain) center / 280px auto repeat;
+}
+
+.story-copy {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+}
+.story-copy h2 {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--story-dash);
+  color: var(--story-accent);
+  font: 700 26px/1.3 var(--ui);
+}
+.story-body {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  margin-block: 10px 4px;
+}
+.story-measure {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+.story-page p {
+  margin: 0;
+  font: 400 17px/1.5 var(--ui);
+  text-indent: 2em;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+.story-page p + p { margin-top: 5px; }
+.story-page :is(.story-continuation, .story-scene) { text-indent: 0; }
+.story-page .story-reward { color: var(--story-accent); font-weight: 750; }
+.story-page p + .story-reward { margin-top:calc(5px + 1.5em); }
+.story-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  border-top: 1px dashed var(--story-dash);
+  padding-top: 6px;
+}
+.story-page-count {
+  margin-inline-end: auto;
+  color: var(--story-accent);
+  font: 700 14px/1.25 var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+.story-controls button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--story-accent);
+  border-radius: 8px;
+  color: var(--story-accent);
+  background: transparent;
+  font: 700 15px/1.25 var(--ui);
+}
+.story-controls .story-next,
+.story-controls .story-page-forward {
+  background: var(--story-accent);
+  color: #fff9eb;
+}
+.story-controls .story-next,
+.story-controls .story-page-forward { margin-inline-start: auto; }
+.story-controls button:hover { filter: brightness(1.12); }
+.story-page-arrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateX(-2px) rotate(45deg);
+}
+.story-page-back::before { transform: translateX(2px) rotate(225deg); }
+.story-close {
+  position: absolute;
+  z-index: 1;
+  inset: 16px 16px auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--story-ink);
+  font: 400 25px/1 var(--ui);
+}
+.story-close:hover { background: rgb(107 79 50 / 12%); }
+.story-dialog button:focus-visible { outline: 3px solid #7a3218; outline-offset: 3px; }
+
+.story-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  align-self: center;
+  margin: 9px 0 0;
+}
+.story-art img {
+  display: block;
+  width: 208px;
+  max-width: 100%;
+  height: 200px;
+  object-fit: contain;
+  filter: drop-shadow(0 9px 6px rgb(77 39 15 / 23%));
+}
+.story-art::before,
+.story-art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.story-art::before {
+  width: 168px;
+  max-width: 83%;
+  height: 128px;
+  transform: translate(12px, -19px) rotate(11deg);
+  border: 1px solid #ba8c56;
+  background: linear-gradient(134deg, #fff2ce, #e7c687);
+  box-shadow: 0 4px 8px #65422126;
+}
+.story-art::after {
+  width: 62px;
+  height: 17px;
+  transform: translate(63px, -79px) rotate(23deg);
+  background: #cda36e91;
+}
+.story-dialog[data-kind="event"] .story-art::before {
+  width: 166px;
+  height: 154px;
+  transform: translate(4px, 9px) rotate(8deg);
+  border-color: #a18c61;
+  background: repeating-linear-gradient(
+    transparent 0 17px, #8d795733 17px 18px
+  ), #e4d2a8;
+}
+.story-dialog[data-kind="event"] .story-art::after {
+  transform: translate(65px, -72px) rotate(28deg);
+  background: #9d9b6991;
+}
+
+@media (max-width: 560px) {
+  .story-dialog { width: min(440px, calc(100% - 20px)); }
+  .story-card {
+    grid-template: 106px minmax(0, 1fr) / minmax(0, 1fr);
+    gap: 4px;
+    padding: 23px 21px 18px;
+  }
+  .story-art { grid-row: 1; margin: 0; }
+  .story-art img { width: 112px; height: 104px; }
+  .story-art::before {
+    width: 92px;
+    height: 68px;
+    transform: translate(11px, -9px) rotate(11deg);
+  }
+  .story-art::after {
+    width: 35px;
+    height: 10px;
+    transform: translate(39px, -36px) rotate(23deg);
+  }
+  .story-dialog[data-kind="event"] .story-art::before {
+    width: 90px;
+    height: 84px;
+  }
+  .story-dialog[data-kind="event"] .story-art::after {
+    transform: translate(36px, -31px) rotate(28deg);
+  }
+  .story-copy h2 { font-size: 20px; }
+  .story-page p { font-size: 16px; }
+}
+@media (max-height: 420px) {
+  .story-card { padding-block: 18px 14px; }
+  .story-copy h2 { padding-bottom: 6px; font-size: 21px; }
+  .story-body { margin-block: 6px 3px; }
+}
+@media (max-width: 560px) and (max-height: 480px) {
+  .story-card { grid-template-rows: minmax(0, 1fr); padding-top: 22px; }
+  .story-art { display: none; }
+}
+
+.player-pawn {
+  position:absolute;
+  z-index:4;
+  bottom:7px;
+  right:9px;
+  display:grid;
+  place-items:end center;
+  width:clamp(29px,4vw,61px);
+  height:clamp(43px,5vw,77px);
+  pointer-events:none;
+}
+.tile:is([data-type="home"], [data-type="start_finish"]) > .player-pawn {
+  bottom:calc(7px + var(--home-hint-clearance));
+  max-height:calc(100% - 13px - var(--home-hint-clearance));
+}
+.tile:is([data-type="home"], [data-type="start_finish"]) > .player-pawn > img {
+  position:absolute;
+  inset:0;
+}
+.tile .player-pawn img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 2px 2px #4c270b70);
+}
+.tile.current::before { content:none; }
+.edge-track:has(.player-pawn.hopping) { z-index:4; }
+.tile.landing { animation:tile-landing .46s ease-out both; }
+@keyframes tile-landing {
+  0%,100% { filter:brightness(1); }
+  30% { filter:brightness(1.2) drop-shadow(0 0 10px #ffac2e); }
+}
+.dice-stage {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:grid;
+  place-items:center;
+  background:rgb(47 28 16 / 33%);
+}
+.dice-theater {
+  position:relative;
+  width:184px;
+  height:195px;
+  display:grid;
+  place-items:center;
+  perspective:650px;
+}
+.dice-cube {
+  --dice-size:104px;
+  width:var(--dice-size);
+  height:var(--dice-size);
+  transform-style:preserve-3d;
+  translate:0 -12px;
+}
+.dice-face {
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));
+  place-items:center;
+  padding:14px;
+  background:radial-gradient(at 27% 20%,#fff9e5,#efd299 88%);
+  border:2px solid #a86c31;
+  border-radius:15%;
+  backface-visibility:hidden;
+  box-shadow:inset 0 0 9px #b86e2c70,0 2px 5px #6b3e1640;
+  transform:var(--face-turn) translateZ(calc(var(--dice-size) / 2));
+}
+.dice-face--front { --face-turn:rotateY(0deg); }
+.dice-face--back { --face-turn:rotateY(180deg); }
+.dice-face--right { --face-turn:rotateY(90deg); }
+.dice-face--left { --face-turn:rotateY(-90deg); }
+.dice-face--top { --face-turn:rotateX(90deg); }
+.dice-face--bottom { --face-turn:rotateX(-90deg); }
+.dice-face i {
+  width:55%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#a83e22;
+  box-shadow:inset 1px 1px 2px #6e2518;
+}
+.dice-result {
+  position:absolute;
+  inset:auto 0 0;
+  margin:0;
+  text-align:center;
+  color:#fff7d8;
+  text-shadow:0 2px 5px #4b261b;
+  font:800 22px/1.4 var(--serif);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile.landing { animation:none; filter:brightness(1.14); }
+}
+
+.shop-dialog {
+  width:min(760px,calc(100% - 32px));
+  max-width:none;
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  padding:0;
+  border:1px solid #77744c;
+  border-radius:18px;
+  overflow:auto;
+  overscroll-behavior:contain;
+  color:#422414;
+  background:#faeccd;
+  box-shadow:0 20px 52px #2e1f1463;
+}
+.shop-dialog::backdrop { background:rgb(48 32 21 / 44%); }
+.shop-head {
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 18px;
+  color:#fff9eb;
+  background:linear-gradient(180deg,#777b4b,#666a3d);
+}
+.shop-head h2 { margin:0; font:800 28px/1.2 var(--serif); }
+.shop-meta { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin-inline-start:auto; }
+.shop-meta span { display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:100px; font:700 15px/1.25 var(--serif); white-space:nowrap; }
+.shop-balance { color:#fff9eb; background:#a54a1b; }
+.shop-meta .badge-copy { padding:0; align-items:baseline; gap:.38em; font-family:var(--ui); font-weight:750; }
+.shop-balance strong { font:700 19px/1 "Times New Roman",var(--serif); font-variant-numeric:lining-nums tabular-nums; }
+.shop-balance img { width:19px; height:17px; object-fit:contain; }
+.shop-progress { color:#493b1d; background:#f8e8c5; }
+.shop-close {
+  flex:0 0 44px;
+  height:44px;
+  border:1px solid #f5e6bc88;
+  border-radius:8px;
+  background:#45472455;
+  color:#fff9eb;
+  font:600 27px/1 var(--ui);
+}
+.shop-dialog:has(.shop-frame) {
+  width:min(784px,calc(100% - 32px));
+  padding:10px 12px 18px;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+.shop-dialog:focus { outline:none; }
+.shop-frame {
+  position:relative;
+  border:1px solid #858354;
+  border-radius:18px;
+  background:#faeccd;
+  box-shadow:0 12px 23px #2e1f1455;
+}
+.shop-frame .shop-head {
+  border-radius:17px 17px 0 0;
+  box-shadow:inset 0 1px #f0e5b96b;
+}
+.shop-awning {
+  --lip:18px;
+  --overhang:11px;
+  --fabric:repeating-linear-gradient(90deg,var(--wordmark-red) 0 6.25%,#fff4dc 6.25% 12.5%);
+  position:relative;
+  z-index:1;
+  height:46px;
+  margin-inline:calc(-1 * var(--overhang));
+  margin-top:-2px;
+  filter:drop-shadow(0 4px 3px #71502350);
+}
+.shop-awning::before,
+.shop-awning::after {
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  background:var(--fabric);
+}
+.shop-awning::before {
+  inset-block:0 calc(var(--lip) - 1px);
+  clip-path:polygon(var(--overhang) 0,calc(100% - var(--overhang)) 0,100% 100%,0 100%);
+  background:
+    linear-gradient(180deg,#fff5e050,#ffe3ad18 65%,#b9642633),
+    var(--fabric);
+}
+.shop-awning::after {
+  bottom:0;
+  height:var(--lip);
+  background:
+    linear-gradient(180deg,#fff4d330 0 8%,transparent 15%,#5f2b122b),
+    var(--fabric);
+  mask:radial-gradient(ellipse 50% 100% at 50% 0,#000 96%,transparent 101%)
+    left top / 6.25% 100% repeat-x;
+}
+.shop-body { position:relative; padding:10px 28px 24px; }
+.shop-entry-hint {
+  position:absolute;
+  z-index:2;
+  top:3px;
+  left:50%;
+  translate:-50% 0;
+  width:max-content;
+  max-width:calc(100% - 24px);
+  margin:0;
+  padding:9px 16px;
+  border:1px solid #ad8250;
+  border-radius:12px;
+  background:#fff1cc;
+  box-shadow:0 5px 15px #492b1b46;
+  color:#56331b;
+  text-align:center;
+  font:700 clamp(13px, 2.8vw, 16px)/1.4 var(--ui);
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .shop-entry-hint:not([hidden]) { animation:shop-entry-hint 3.2s ease both; }
+}
+@keyframes shop-entry-hint {
+  from { opacity:0; transform:translateY(-6px); }
+  8%, 92% { opacity:1; transform:translateY(0); }
+  to { opacity:0; transform:translateY(-3px); }
+}
+.shop-products { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.shop-product {
+  display:grid;
+  justify-items:center;
+  align-content:start;
+  gap:6px;
+  padding:6px 6px 12px;
+  border:1px solid transparent;
+  border-radius:14px;
+  background:transparent;
+  color:#422414;
+}
+.shop-product:enabled:hover { border-color:#b16735; background:#ffe5af75; }
+.shop-product:disabled { cursor:default; }
+.shop-product-name { text-align:center; font:800 21px/1.25 var(--serif); }
+.shop-product-art {
+  position:relative;
+  display:grid;
+  place-items:end center;
+  width:min(100%,180px);
+  height:170px;
+  isolation:isolate;
+  margin-bottom:4px;
+}
+.shop-product-art::before,
+.shop-product-art::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset-inline:8%;
+}
+.shop-product-art::before {
+  bottom:1px;
+  height:23px;
+  border-radius:50% / 34%;
+  background:linear-gradient(90deg,#a35d36,#c18053 46%,#a7613a);
+  box-shadow:0 5px 7px #80512140;
+}
+.shop-product-art::after {
+  bottom:10px;
+  height:21px;
+  border:1px solid #d3925d;
+  border-radius:50%;
+  background:linear-gradient(163deg,#f7c393 0%,#e7a872 66%,#cb8a58 100%);
+}
+.shop-product-art img {
+  width:100%;
+  height:100%;
+  min-height:0;
+  padding:0 4px 16px;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(1px 3px 2px #4829183b);
+}
+.shop-product-mark {
+  position:absolute;
+  right:8%;
+  bottom:5px;
+  display:grid;
+  place-items:center;
+  width:29px;
+  height:29px;
+  color:#fff9eb;
+  background:#59673a;
+  border:2px solid #fff3d4;
+  border-radius:50%;
+  font-size:16px;
+}
+.shop-product-state {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:29px;
+  padding:3px 13px 3px 10px;
+  border-radius:100px;
+  color:#67411c;
+  background:#f4dfbd;
+  font:700 15px/1.22 var(--serif);
+}
+.shop-product-state-icon {
+  display:grid;
+  place-items:center;
+  width:18px;
+  height:18px;
+  border:1.4px solid currentColor;
+  border-radius:50%;
+  font:700 12px/1 var(--ui);
+}
+.shop-product[data-status="watched"] .shop-product-state,
+.shop-product[data-status="owned"] .shop-product-state { background:#e0e0bf; color:#455129; }
+.shop-product[data-status="watched"] .shop-product-state-icon,
+.shop-product[data-status="owned"] .shop-product-state-icon { background:#647345; color:#fff9eb; border-color:#647345; }
+.shop-success, .shop-confetti {
+  position:absolute;
+  inset:50% auto auto 50%;
+  translate:-50% -50%;
+  pointer-events:none;
+}
+.shop-success { z-index:3; display:grid; justify-items:center; gap:4px; text-align:center; }
+.shop-success:not(:empty) {
+  inline-size:max-content;
+  max-inline-size:calc(100% - 32px);
+  padding:11px 20px 12px;
+  border:1px solid #e9c56e;
+  border-radius:15px;
+  background:#fff7de;
+  color:#42502c;
+  box-shadow:0 6px 22px #7e5a343d;
+  animation:shop-success-in 260ms ease-out both;
+}
+.shop-success strong { color:#5d351a; font:800 23px/1.15 var(--serif); }
+.shop-success span, .shop-error, .shop-ad-controls { font:700 15px/1.3 var(--serif); }
+.shop-confetti { z-index:4; }
+.shop-confetti span {
+  position:absolute;
+  width:9px;
+  height:5px;
+  border-radius:1px;
+  background:var(--burst-color);
+  animation:shop-burst 850ms cubic-bezier(.13,.6,.25,1) both;
+}
+.shop-confetti span:nth-child(3n) { width:5px; height:10px; }
+.shop-dialog.celebrate .shop-product-art { animation:shop-reveal 520ms ease-out both; }
+@keyframes shop-burst {
+  0% { transform:translate(0,0) rotate(0); opacity:0; }
+  14%,60% { opacity:1; }
+  100% { transform:translate(var(--burst-x),var(--burst-y)) rotate(var(--burst-turn)); opacity:0; }
+}
+@keyframes shop-success-in {
+  from { opacity:0; scale:.93; }
+  to { opacity:1; scale:1; }
+}
+@keyframes shop-reveal {
+  0% { scale:.96; filter:brightness(1); }
+  45% { scale:1.035; filter:brightness(1.16); }
+  100% { scale:1; filter:brightness(1); }
+}
+.shop-ad { width:min(720px,calc(100% - 32px)); }
+.shop-ad .shop-head { justify-content:center; text-align:center; flex-wrap:wrap; }
+.shop-ad .ad-exit { flex:0 0 auto; padding-inline:10px; font:700 14px/1.25 var(--ui); }
+.shop-ad::backdrop { background:rgb(39 30 18 / 48%); }
+.shop-ad-body { padding:16px 18px 19px; }
+.shop-ad-screen { overflow:hidden; aspect-ratio:16 / 9; border-radius:10px; background:#242522; }
+.shop-ad-screen video { display:block; width:100%; height:100%; object-fit:contain; }
+.shop-ad-controls { display:grid; grid-template-columns:auto minmax(30px,1fr); align-items:center; gap:6px 12px; margin-top:12px; }
+.shop-ad-controls button {
+  min-height:44px;
+  min-width:66px;
+  padding:5px 12px;
+  border:1px solid #565b32;
+  border-radius:8px;
+  color:#fff9eb;
+  background:#646b3d;
+  font-weight:700;
+}
+.shop-ad-controls progress { width:100%; height:12px; accent-color:#60683a; }
+#shop-ad-status { grid-column:2; font-size:14px; }
+@media (max-width:560px) {
+  .shop-dialog { width:calc(100% - 24px); border-radius:14px; }
+  .shop-head { padding-inline:14px; }
+  .shop-head h2 { font-size:20px; }
+  .shop-meta { gap:4px; }
+  .shop-meta span { padding:4px 7px; }
+  .shop-dialog:has(.shop-frame) { width:calc(100% - 12px); padding-inline:9px; }
+  .shop-frame { border-radius:14px; }
+  .shop-frame .shop-head { border-radius:13px 13px 0 0; }
+  .shop-awning { height:32px; --lip:12px; --overhang:8px; }
+  .shop-body { padding:10px 10px 16px; }
+  .shop-products { gap:12px; }
+  .shop-product-art { height:clamp(114px,34vw,158px); }
+  .shop-product-name { font-size:16px; }
+  .shop-ad-body { padding:12px; }
+}
+@media (max-width:359px) {
+  .shop-products { grid-template-columns:1fr; }
+}
+
+@media (min-width:768px) and (min-height:540px) {
+  body {
+    --view-header:clamp(62px,9dvh,89px);
+    --view-footer:clamp(80px,11.5dvh,132px);
+    --view-board-row:clamp(56px,10.4dvh,104px);
+    --view-board-width:calc((100dvh - var(--view-header) - var(--view-footer) - 2 * var(--view-board-row) - 42px) * 2.64);
+  }
+  .header { height:var(--view-header); min-height:0; padding-block:7px; }
+  .header h1 img { width:auto; max-width:clamp(190px,23vw,354px); max-height:calc(var(--view-header) - 16px); }
+  .badges .badge {
+    min-width:0;
+    height:clamp(37px,6.3dvh,57px);
+    padding-inline:clamp(13px,1.6vw,25px);
+    font-size:clamp(16px,2.6dvh,24px);
+  }
+  .badge strong { font-size:clamp(27px,4.75dvh,44px); }
+  .badge img { width:clamp(23px,3.8dvh,36px); height:clamp(21px,3.6dvh,35px); }
+  .board {
+    width:min(1256px,100%,max(620px,var(--view-board-width)));
+    --row:var(--view-board-row);
+    --side-top:clamp(8px,1.4dvh,13px);
+    --side-bottom:clamp(16px,2.8dvh,28px);
+    container-type:inline-size;
+  }
+  .tile { font-size:clamp(17px,2.58cqw,32px); }
+  .board .tile[data-type] > img { width:clamp(31px,4.8cqw,68px); height:clamp(24px,3.7cqw,48px); }
+  .board .tile[data-type] .player-pawn { width:clamp(29px,4.8cqw,61px); height:clamp(36px,calc(var(--row) * .74),77px); }
+  .controls { position:relative; height:var(--view-footer); padding-block:6px 20px; }
+  .controls .note {
+    position:absolute;
+    inset:auto auto 4px clamp(24px,2.1vw,32px);
+    margin:0;
+    font-size:clamp(12px,1.7dvh,16px);
+  }
+  .controls .secondary { min-height:clamp(42px,6.15dvh,56px); font-size:clamp(15px,2.3dvh,22px); }
+  .controls .roll { height:clamp(48px,8.5dvh,98px); font-size:clamp(26px,4.4dvh,46px); }
+  .controls .roll img { width:clamp(36px,6.8dvh,72px); height:clamp(36px,6.8dvh,72px); }
+}
+
+.settings-button {
+  grid-column:3;
+  justify-self:end;
+  min-height:44px;
+  padding:6px 15px;
+  border:1px solid #b99b62;
+  border-radius:18px;
+  background:#f5dfaf;
+  color:#59351e;
+  font:750 14px/1.2 var(--ui);
+}
+.audio-settings {
+  width:min(390px, calc(100% - 32px));
+  font:700 16px/1.4 var(--ui);
+}
+.settings-sliders {
+  display:grid;
+  gap:10px;
+  padding-block:12px 3px;
+}
+.settings-sliders label {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+}
+.settings-sliders output {
+  color:#765237;
+  font-variant-numeric:tabular-nums;
+}
+.settings-sliders input {
+  width:100%;
+  margin:0 0 10px;
+  min-height:26px;
+  accent-color:#8a2d13;
+}
+.chance-flying-coin {
+  position:fixed;
+  width:40px;
+  height:40px;
+  object-fit:contain;
+  z-index:30;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 3px #80501d77);
+}
+.chance-deposit {
+  position:absolute;
+  z-index:5;
+  inset:calc(100% + 5px) 14px auto auto;
+  padding:2px 9px;
+  border:1px solid #c38131;
+  border-radius:12px;
+  color:#75421b;
+  background:#fff0ab;
+  box-shadow:0 2px 5px #6b3c1744;
+  font:750 17px/1.35 var(--ui);
+  pointer-events:none;
+}
+.badge-coins { position:relative; }
+
+
+  .panel[data-view="inventory"] { width:min(680px, calc(100% - 28px)); }
+  body:has(.panel[data-view="inventory"][open]) .badge-coins { visibility:hidden; }
+  .shop-product-price { color:#76461f; font:750 15px/1.35 var(--ui); }
+  .panel[data-view="journal"] { width:min(640px, calc(100% - 28px)); }
+  .panel:is([data-view="inventory"], [data-view="journal"]) .panel-content {
+    max-height:min(62dvh, 540px);
+    margin-block:12px;
+  }
+  .inventory-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+    gap:12px;
+    padding:3px 5px 5px;
+  }
+  .inventory-grid .shop-product {
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+    min-width:0;
+    padding:9px;
+    border:1px solid #a179464f;
+    border-radius:13px;
+    background:#f5dca973;
+  }
+  .inventory-grid .shop-product-art { width:100%; height:92px; }
+  .inventory-grid .shop-product-art::before,
+  .inventory-grid .shop-product-art::after { content:none; }
+  .inventory-grid .shop-product-art img { height:100%; width:100%; }
+  .inventory-grid .shop-product-name { font-size:16px; margin-block:4px; }
+  .inventory-grid .shop-product[data-status="locked"] {
+    border-color:#817c6b55;
+    background:#dfded081;
+    color:#544f43;
+  }
+  .inventory-grid [data-status="locked"] img { filter:grayscale(1) opacity(.72); }
+  .inventory-state {
+    justify-self:center;
+    margin-top:5px;
+    color:#524724;
+    font:700 12px/1.35 var(--ui);
+  }
+  .journal-period {
+    --period-line:#8b9255;
+    --period-ink:#50552f;
+    margin-inline:7px 9px;
+    padding:5px 0 16px 21px;
+    border-inline-start:2px solid var(--period-line);
+  }
+  .journal-period:nth-child(2) { --period-line:#c38357; --period-ink:#774221; }
+  .journal-period:nth-child(3) { --period-line:#678c93; --period-ink:#34555b; }
+  .journal-period h3 {
+    position:relative;
+    margin:0 0 10px;
+    color:var(--period-ink);
+    font:800 24px/1.2 var(--serif);
+  }
+  .journal-period h3::before,
+  .journal-entry::before {
+    position:absolute;
+    left:-22px;
+    top:.66em;
+    translate:-50% -50%;
+    content:"";
+    width:9px;
+    height:9px;
+    border:2px solid var(--period-line);
+    border-radius:50%;
+    background:#ffeac6;
+  }
+  .rewind-row { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 9px; }
+  .rewind-button {
+    padding:.35em .8em;
+    border:1px solid #ad8650;
+    border-radius:8px;
+    background:#f4dcac;
+    color:#633614;
+    font:700 13px/1.3 var(--ui);
+  }
+  #exit-rewind {
+    flex:none;
+    align-self:center;
+    white-space:nowrap;
+  }
+  @media (min-width:768px) {
+    .controls:has(#exit-rewind:not([hidden])) {
+      grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);
+    }
+  }
+  @media (max-width:767px) {
+    .secondary-controls:has(#exit-rewind:not([hidden])) {
+      max-width:100%;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+  }
+  .journal-period h3::before { width:13px; height:13px; top:50%; background:var(--period-line); }
+  .journal-period ol { list-style:none; padding:0; margin:0; }
+  .journal-entry { position:relative; white-space:pre-line; overflow-wrap:anywhere; }
+  body.opening-story { background:#000; }
+  .opening-story > :is(.header, main) { visibility:hidden; }
+  .home-video-dialog {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100dvh;
+    max-width:none;
+    max-height:none;
+    margin:0;
+    padding:0;
+    border:0;
+    background:#000;
+    color:#fff;
+  }
+  .home-video-dialog[open] { display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items:center; }
+  .home-video-dialog::backdrop { background:#000; }
+  .home-video-dialog video { width:100%; height:100%; object-fit:contain; }
+  .home-video-dialog:has(.home-video-status:not([hidden])) { cursor:pointer; }
+  .home-video-status {
+    position:absolute;
+    z-index:1;
+    margin:0;
+    max-width:calc(100% - 32px);
+    text-align:center;
+    text-shadow:0 1px 8px #000, 0 1px 4px #000;
+  }
+  .home-video-progress {
+    position:absolute;
+    z-index:2;
+    bottom:max(14px, env(safe-area-inset-bottom));
+    width:min(640px, calc(100% - 40px));
+    min-height:26px;
+    margin:0;
+    cursor:pointer;
+    accent-color:#f1ba67;
+  }
+  .home-video-progress:focus-visible { outline-color:#fff; }
+  .story-completion {
+    width:min(760px, calc(100% - 40px));
+    text-align:center;
+  }
+  .story-completion h2 {
+    margin:0 0 28px;
+    font-size:clamp(22px, 4vw, 38px);
+    line-height:1.5;
+  }
+  .story-completion-actions {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+  }
+  .story-completion-actions button {
+    min-height:44px;
+    padding:10px 20px;
+    border:1px solid #f1ba67;
+    border-radius:8px;
+    background:transparent;
+    color:#fff;
+  }
+  .story-completion-actions button:first-child { background:#f1ba67; color:#24190d; }
+  .story-completion-actions button:focus-visible { outline-color:#fff; }
+  .lap-transition-shade {
+    position:fixed;
+    z-index:10;
+    inset:0;
+    pointer-events:none;
+    background:radial-gradient(ellipse, #6a3b19a6, #302215ed);
+  }
+  .year-transition-active .header { z-index:11; }
+  .year-transition-active .header h1,
+  .year-transition-active .header::before { filter:brightness(.48); }
+  .year-transition-active :is(.badge-year, .badge-coins) {
+    color:#fff9dc;
+    border-color:#ffe6a0;
+    box-shadow:inset 0 0 8px #ffe3a98a, 0 0 0 2px #ffda7e99, 0 0 20px #ffcc61c4;
+  }
+  .year-transition-active .badge-year {
+    background:radial-gradient(ellipse at 42% 10%, #f6df884d, transparent 85%),
+      linear-gradient(115deg, #79713a, #938544 55%, #675e2c);
+  }
+  .lap-transition {
+    width:min(520px, calc(100% - 32px));
+    padding:clamp(24px, 6vw, 48px) 20px;
+    border:1px solid #edbc6c;
+    border-radius:24px;
+    text-align:center;
+    color:#572a12;
+    background:radial-gradient(ellipse at 50% 15%, #fff4cd, transparent 76%), var(--paper-grain) repeat, #ebbd72;
+    box-shadow:0 18px 60px #2e160898, inset 0 0 0 5px #fff1c080;
+  }
+  .lap-transition::backdrop { background:transparent; }
+  .lap-transition h2 { margin:0; font:900 clamp(24px, 5.8vw, 44px)/1.2 var(--serif); }
+  @media (prefers-reduced-motion:no-preference) {
+    .lap-transition-shade { animation:lap-backdrop-in 320ms ease-out both; }
+  }
+  @keyframes lap-backdrop-in { from { opacity:0; } to { opacity:1; } }
+</style>
+</head>
+<body class="opening-story">
+  <header class="header">
+    <h1><img src="assets/media/f68c74b1c9a24caa.png" alt="好日子往前走" width="1949" height="351"></h1>
+    <div class="badges">
+      <div class="badge badge-year"><img src="assets/media/1742bbf06516c95a.png" alt=""><span class="badge-copy">当前年份 <strong id="year">1984</strong></span></div>
+      <div class="badge badge-coins"><img src="assets/media/18ee5511221a7b98.png" alt=""><span class="badge-copy">存款 <strong id="coins">500</strong><span class="money-unit">元</span></span></div>
+    </div>
+  </header>
+  <main>
+    <div class="board-scroll" id="board-scroll">
+      <section class="board" aria-label="家电棋盘">
+        <div class="room">
+          <img id="room-image" src="assets/media/8a9f8c1cd9c05574.jpg" alt="当前年代的客厅" width="2048" height="1152" fetchpriority="high">
+          <button class="room-retry" id="room-retry" data-click-sound type="button" hidden>重新加载</button>
+        </div>
+        <div class="tiles" id="tiles" role="group" aria-label="顺时针路线"></div>
+        <div class="arrows" id="arrows" aria-hidden="true"></div>
+      </section>
+    </div>
+    <footer class="controls">
+      <div class="secondary-controls">
+        <button class="secondary" type="button" id="inventory" data-click-sound><img src="assets/media/1c389797d4f7c072.png" alt="">家电清单</button>
+        <button class="secondary" type="button" id="journal" data-click-sound><img src="assets/media/21305ef3698c053e.png" alt="">生活记录</button>
+        <button class="rewind-button" id="exit-rewind" type="button" hidden>退出回溯</button>
+      </div>
+      <button class="roll" id="roll" type="button"><img src="assets/media/8f00c518eba479d4.png" alt=""><span>掷骰子</span></button>
+      <button class="settings-button" id="settings-open" type="button" aria-haspopup="dialog" data-click-sound>设置</button>
+      <p class="note"><span id="lap-number">第 1 圈</span> · 玩法示意 · 存款为游戏数值</p>
+    </footer>
+    <p class="sr-only" role="status" id="status"></p>
+  </main>
+  <dialog class="panel audio-settings" id="audio-settings" aria-labelledby="settings-title">
+    <div class="panel-head">
+      <h2 id="settings-title">设置</h2>
+      <form method="dialog">
+        <button class="panel-close" type="submit" aria-label="关闭设置" data-click-sound>×</button>
+      </form>
+    </div>
+    <div class="settings-sliders">
+      <label for="sfx-volume">音效 <output for="sfx-volume" id="sfx-value">100%</output></label>
+      <input id="sfx-volume" type="range" min="0" max="100" value="100" autofocus>
+      <label for="music-volume">背景音乐 <output for="music-volume" id="music-value">24%</output></label>
+      <input id="music-volume" type="range" min="0" max="100" value="24">
+    </div>
+  </dialog>
+  <audio id="background-music" preload="none" loop></audio>
+  <dialog class="panel" id="panel" aria-labelledby="panel-title">
+    <div class="panel-head"><h2 id="panel-title"></h2><button class="panel-close" type="button" data-click-sound data-close aria-label="关闭">×</button></div>
+    <div class="panel-content" id="panel-content"></div>
+    <div class="panel-actions" id="panel-actions"></div>
+  </dialog>
+<dialog class="story-dialog" id="story-dialog" data-kind="chance"
+        aria-labelledby="story-title" aria-describedby="story-page">
+  <div class="story-card">
+    <div class="story-copy">
+      <h2 id="story-title">机会</h2>
+      <div class="story-body" id="story-body">
+        <div class="story-page" id="story-page"></div>
+        <div class="story-page story-measure" id="story-measure" aria-hidden="true"></div>
+      </div>
+      <nav class="story-controls" aria-label="翻页">
+        <span class="story-page-count" id="story-page-count" aria-live="polite" hidden></span>
+        <button class="story-page-arrow story-page-back" id="story-page-back" type="button" aria-label="上一页" hidden></button>
+        <button class="story-page-arrow story-page-forward" id="story-page-forward" type="button" aria-label="下一页" hidden></button>
+        <button class="story-next" type="button" data-story-dismiss data-click-sound hidden>继续游戏</button>
+      </nav>
+    </div>
+    <figure class="story-art" aria-hidden="true">
+      <img id="story-icon" alt="" decoding="async">
+    </figure>
+    <button class="story-close" type="button" data-story-dismiss aria-label="关闭">×</button>
+  </div>
+</dialog>
+
+  <dialog class="shop-dialog" id="shop-dialog" aria-labelledby="shop-title">
+    <div class="shop-frame">
+      <header class="shop-head">
+        <h2 id="shop-title">商店</h2>
+        <div class="shop-meta">
+          <span class="shop-balance"><img src="assets/media/18ee5511221a7b98.png" alt=""><span class="badge-copy">存款 <strong id="shop-coins"></strong></span></span>
+          <span class="shop-progress" id="shop-progress"></span>
+        </div>
+        <button class="shop-close" type="button" id="shop-close" data-click-sound aria-label="关闭商店" hidden>×</button>
+      </header>
+      <div class="shop-awning" aria-hidden="true"></div>
+      <div class="shop-body">
+        <p class="shop-entry-hint" id="shop-entry-hint" role="status" hidden>看完所有广告才可以完成购置哦～</p>
+        <div class="shop-products" id="shop-products"></div>
+        <p class="shop-error" id="shop-error" role="alert" hidden></p>
+      </div>
+      <div id="shop-confetti" class="shop-confetti" aria-hidden="true" hidden></div>
+      <div class="shop-success" id="shop-success" role="status"></div>
+    </div>
+  </dialog>
+  <dialog class="shop-dialog shop-ad" id="shop-ad" aria-labelledby="shop-ad-title">
+    <header class="shop-head">
+      <h2 id="shop-ad-title"></h2>
+      <button class="shop-close ad-exit" type="button" id="ad-exit" data-click-sound>关闭广告</button>
+    </header>
+    <div class="shop-ad-body">
+      <div class="shop-ad-screen" id="shop-ad-screen"></div>
+      <div class="shop-ad-controls">
+        <button type="button" id="shop-ad-play" data-click-sound autofocus>播放</button>
+        <progress id="shop-ad-progress" max="1" value="0" aria-label="广告播放进度"></progress>
+        <span id="shop-ad-status" role="status"></span>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="home-video-dialog" id="home-video" aria-label="家的故事">
+    <video id="story-video-player" playsinline disablepictureinpicture disableremoteplayback preload="metadata" hidden></video>
+    <p class="home-video-status" id="story-video-status" role="status" tabindex="-1" hidden></p>
+    <input class="home-video-progress" id="story-video-progress" type="range" aria-label="视频播放进度" min="0" max="1" step="any" value="0" hidden>
+    <section class="story-completion" id="story-completion" hidden>
+      <h2>感谢体验，相信你已经找到关于幸福的答案！</h2>
+      <div class="story-completion-actions">
+        <button id="story-restart" type="button">重新体验</button>
+      </div>
+    </section>
+  </dialog>
+  <div class="lap-transition-shade" id="lap-transition-shade" aria-hidden="true" hidden></div>
+  <dialog class="lap-transition" id="lap-transition" aria-labelledby="lap-transition-title">
+    <h2 id="lap-transition-title"></h2>
+  </dialog>
+
+  <div class="dice-stage" id="dice-stage" hidden aria-hidden="true">
+    <div class="dice-theater">
+      <div class="dice-cube" id="dice-cube"></div>
+      <p class="dice-result" id="dice-result"></p>
+    </div>
+  </div>
+<script>
+"use strict";
+
+const firstRoute = [
+  {
+    "index": 0,
+    "type": "start_finish",
+    "label": "家",
+    "edge": "top",
+    "slot": 1
+  },
+  {
+    "index": 1,
+    "type": "chance",
+    "label": "机会",
+    "edge": "top",
+    "slot": 2
+  },
+  {
+    "index": 2,
+    "type": "event",
+    "label": "事件",
+    "edge": "top",
+    "slot": 3
+  },
+  {
+    "index": 3,
+    "type": "home",
+    "label": "家",
+    "edge": "top",
+    "slot": 4
+  },
+  {
+    "index": 4,
+    "type": "chance",
+    "label": "机会",
+    "edge": "top",
+    "slot": 5
+  },
+  {
+    "index": 5,
+    "type": "event",
+    "label": "事件",
+    "edge": "right",
+    "slot": 1
+  },
+  {
+    "index": 6,
+    "type": "shop",
+    "label": "商店",
+    "edge": "right",
+    "slot": 2
+  },
+  {
+    "index": 7,
+    "type": "chance",
+    "label": "机会",
+    "edge": "bottom",
+    "slot": 4
+  },
+  {
+    "index": 8,
+    "type": "event",
+    "label": "事件",
+    "edge": "bottom",
+    "slot": 3
+  },
+  {
+    "index": 9,
+    "type": "home",
+    "label": "家",
+    "edge": "bottom",
+    "slot": 2
+  },
+  {
+    "index": 10,
+    "type": "chance",
+    "label": "机会",
+    "edge": "bottom",
+    "slot": 1
+  },
+  {
+    "index": 11,
+    "type": "event",
+    "label": "事件",
+    "edge": "left",
+    "slot": 2
+  },
+  {
+    "index": 12,
+    "type": "shop",
+    "label": "商店",
+    "edge": "left",
+    "slot": 1
+  }
+];
+
+const secondTileTypes = [
+  "start_finish", "chance", "chance", "chance", "event", "chance", "shop",
+  "chance", "home", "chance", "event", "chance", "shop",
+];
+const thirdTileTypes = [
+  "start_finish", "chance", "event", "chance", "event", "chance", "shop",
+  "home", "chance", "event", "chance", "chance", "shop",
+];
+const tileLabels = { start_finish: "家", chance: "机会", event: "事件", home: "家", shop: "商店" };
+
+function routeWithTypes(types) {
+  return firstRoute.map((tile, index) => {
+    const type = types[index];
+    return { ...tile, type, label: tileLabels[type] };
+  });
+}
+
+const routes = [firstRoute, routeWithTypes(secondTileTypes), routeWithTypes(thirdTileTypes)];
+
+const storyCards = [
+  {
+    1: { kind: "chance", reward: 45, lines: [
+      "厂里发了工资。秀兰把钱倒在客厅桌上，菜钱放一边，水电钱放一边，剩下的拿张纸包起来。",
+      "建平刚伸手去够那摞菜钱，秀兰就把纸包推到他面前。",
+      "“你数这包。这才是买电视的。”",
+    ] },
+    2: { kind: "event", lines: [
+      "楼下响了三声自行车铃。秀兰放下手里的活，从门后拿了菜篮。陈屿往窗外看了一眼，老刘正一脚撑着地，坐在自行车上等。",
+      "建平问：“老刘又约你买菜啊？”",
+      "“嗯，他每回都按三下。”秀兰低头换鞋，“再按就是催我了。”",
+      "楼下果然又响了一声。秀兰朝窗外喊：“来啦，鞋还没穿好呢！”说完提着菜篮下了楼。",
+    ] },
+    4: { kind: "chance", reward: 5, lines: [
+      "建平把攒了几个月的旧报纸捆好，拎到回收站。收报纸的人刚要上秤，建平瞥见最上头那张，赶紧伸手按住。",
+      "“等会儿，这张我还得留着。”",
+      "他解开绳子，把那张登着电视节目单的报纸抽了出来。对方等他重新扎好绳子，称了重，把零钱递给他。",
+      "建平把钱揣进口袋，又低头看了眼报纸，目光锁定在“8月7日中国与美国女排决赛二度会面”这条新闻上。",
+    ] },
+    5: { kind: "event", lines: [
+      "建平路过百货商店，又在橱窗前停了下来。营业员一抬头看见他，隔着玻璃指了指最边上那台电视。建平笑了，冲他点点头。",
+      "回家一进门，建平就把这事说给秀兰听：“我还没往那边看呢，人家先给我指上了。”",
+      "秀兰问：“还是上回那台？”",
+      "“就那台。”建平把外套挂好，“我都没跟他说过，他倒记住了。”",
+    ] },
+    7: { kind: "chance", reward: 25, lines: [
+      "车间那批活按时交了，发了一笔奖金。建平下班回来，往桌上拍了个信封：“猜猜今天发了什么？”",
+      "秀兰正盯着新买的电视。屏幕刚才还有个人影，这会儿只剩一片雪花。她看了眼信封，笑着说：“发奖金了？挺好。你先把旋钮往回拧一点，刚才还看得见人呢。”",
+      "建平蹲到电视跟前，慢慢往回拧。画面一出来，秀兰就喊：“行了，手别动！”这才伸手去拿桌上的信封。",
+    ] },
+    8: { kind: "event", lines: [
+      "邻居拿着洗好的合影上楼，往客厅桌上一放，大家就凑过来找自己。有人说自己闭了眼，有人指着后排露出来的半张脸问：“这是老刘吧？”",
+      "小满挨着桌边看了半天，突然指着照片最下面：“这儿还有我呢！”",
+      "“哪儿呢？我怎么就看见两只鞋？”",
+      "“那就是我的鞋。”小满把左脚往前一伸，“你看，鞋头上这几针，是我妈给缝的。”",
+      "几个人低头看了看她的鞋，又凑过去看照片。还真是她。",
+    ] },
+    10: { kind: "chance", reward: 2, lines: [
+      "下班时，建平看见工友推着自行车从车棚出来，后轮已经瘪了。",
+      "两人又把车推回棚里。建平找来一盆水，把内胎按进去，指给他看：“瞧，就这儿冒泡。”",
+      "补完打足气，工友往建平手里塞了点零钱：“胶和补胎片都是你的，这个你收着。”",
+      "他骑出去没两米，又捏着刹车回头：“明儿让我跟你学学。上回瘪了，我推了半条街才找到修车的。”",
+    ] },
+    11: { kind: "event", lines: [
+      "小满写了张纸条：“8月8日，三楼看球，板凳自己带。”她把纸条贴在门外，就跑下楼叫人了。",
+      "后来秀兰把门打开，纸条跟着门转进了屋里。从楼梯上来，只能看见敞着的门。建平出来看了一眼，回屋照着抄了一张，贴在门框上，字写得比小满的还大。",
+      "小满回来，一上楼就看见了：“陈叔，你怎么也写了一张？”",
+      "建平指指门背后：“你看看你那张现在在哪儿。”",
+      "小满绕到门后，把自己的纸条揭下来，贴在建平那张底下：“那我这张贴低点儿。小孩上楼，先看见我的。”",
+    ] },
+  },
+  {
+    1: { kind: "chance", reward: 2750, lines: [
+      "用服装厂下脚料拼成枕套摆地摊，一上午卖光。",
+    ] },
+    2: { kind: "chance", reward: 3000, lines: [
+      "夜市一个做外贸尾单的摊主撤摊，把那个角落整租下来，接了几家小旅馆的固定桌布订单，前三个月，每个月都净赚二百多块，月月有进账。",
+    ] },
+    3: { kind: "chance", reward: 4000, lines: [
+      "镇上新开的婚庆店订五十套“喜字拼花床罩”，熬三个通宵赶出来，老板当场加订了几百套。",
+    ] },
+    4: { kind: "event", lines: [
+      "深夜，出租屋里只有缝纫机“突突突”的响声。",
+      "巧云低头踩机子，海生蹲在旁边剪线头，忽然伸手把她的手从机针下拽回来。",
+      "“小心一些！针差点扎进去。休息一会？”",
+      "“就差一寸布，我还是想赶完。”",
+      "海生没说话，把她的手指头挨个捏了一遍，确认没伤着，才闷声说：“明天我去买盏亮点的灯泡。”",
+      "巧云抽回手，嘴角翘了一下：“灯泡钱从你零花钱里扣。”",
+      "海生笑着说“嗯，那不然呢？”，手上剪线头的动作没停。",
+    ] },
+    5: { kind: "chance", reward: 7500, lines: [
+      "婚庆店老板把喜字床罩拿到晋江市区床上用品批发商那里当样品，批发商找上门要每月五百套，赚钱比摆摊更稳了。",
+    ] },
+    7: { kind: "chance", reward: 3500, lines: [
+      "电器行搞促销想送赠品，用库存碎布赶了五百条拼花围裙卖出去了。",
+    ] },
+    9: { kind: "chance", reward: 32000, lines: [
+      "夜市摆摊时发现童装比成人衬衫走得快，把积压衬衫改成童装清货，两个月清掉一千多件。",
+    ] },
+    10: { kind: "event", lines: [
+      "海生蹬三轮出门前，巧云往车把上挂了个塑料袋。",
+      "“什么？”",
+      "“馒头。你中午肯定不会停车买饭。”",
+      "“嘿嘿，还是你懂我。你吃了没？”",
+      "“我一会儿吃。走吧你！”",
+      "海生从袋子里掰了半个馒头塞嘴里，含糊说“晚上别等我”，蹬车走了。",
+      "巧云站在门口看他拐出巷子，才转身回去，桌上摆着半个留给自己的馒头。",
+    ] },
+    11: { kind: "chance", reward: 30000, lines: [
+      "一家外贸公司清理库存布料，用八千块盘下一批纯棉针织布做成圆领T恤后，赶夜市热卖，两个月出手三千件。",
+    ] },
+  },
+  {
+    1: { kind: "chance", reward: 3000, lines: [
+      "淘宝店主不会拍详情页，他周末接单，拍照、修图、排版一条龙，接了好几家。",
+    ] },
+    2: { kind: "event", lines: [
+      "陈默出租屋 · 深夜",
+      "陈默刚忙完，几个朋友过来串门。",
+      "大刘拎着一袋东西进门，神秘兮兮地放在桌上。",
+      "陈默：什么东西？",
+      "大刘：生日礼物，给你改善生活的！",
+      "陈默打开一看，是一包纸巾。",
+      "陈默：你认真的？",
+      "大刘：当然！你看你天天加班，吃泡面，流眼泪的时候总得有纸擦吧？",
+      "小胖从旁边探出头。",
+      "小胖：还有我的礼物！",
+      "他掏出一双袜子。",
+      "陈默：你们俩是商量好来给我凑生活用品的？",
+      "老周：挺好，至少都是实用的。",
+      "大家哈哈大笑。",
+      "陈默把纸巾和袜子收起来，嘴上嫌弃，脸上却藏不住笑。",
+    ] },
+    3: { kind: "chance", reward: 4000, lines: [
+      "论坛上接了好几个小活，干点爬虫什么的，帮卖家用脚本盯竞品价格，一单一千，一个月交付。",
+    ] },
+    4: { kind: "event", lines: [
+      "陈默出租屋 · 晚上",
+      "新冰箱刚买回来，陈默打开冰箱，发现里面除了自己的食物，还塞满了各种东西。",
+      "一盒面膜、一袋饺子、几瓶饮料，还有一盒不知道谁放进去的剩菜。",
+      "陈默：不是，我买的是冰箱，还是你们的储物柜？",
+      "大刘理直气壮。",
+      "大刘：我那箱面膜先寄存两天。",
+      "小胖：我饺子也就放一晚上。",
+      "阿May：饮料是我买的，大家都能喝。",
+      "老周默默打开冷冻层，拿出一袋东西。",
+      "老周：这袋饺子是谁的？都冻了一个月了。",
+      "众人突然安静。",
+      "小胖慢慢举手。",
+      "小胖：我的……我本来打算等发财了再吃。",
+      "陈默：那你这饺子比我存款还耐放。",
+      "大家笑成一团。",
+      "陈默拿出锅，开始烧水。",
+      "陈默：行了，今天都别走了，把这些库存清一清。",
+    ] },
+    5: { kind: "chance", reward: 8000, lines: [
+      "几家小公司要官网，域名、服务器、页面他一个人包了，一个一口价两千，这几个月陆陆续续接了好几单。",
+    ] },
+    8: { kind: "chance", reward: 3400, lines: [
+      "双11前夜电商缺客服，他打字快，接了夜班。",
+    ] },
+    9: { kind: "event", lines: [
+      "陈默出租屋 · 深夜",
+      "大家正坐在客厅聊天。",
+      "陈默的手机突然响了，屏幕上显示：“房东”。",
+      "陈默看了一眼，叹了口气。",
+      "陈默：完了，估计又催房租了。",
+      "他接起电话。",
+      "房东（电话音）：小陈，这个月房租什么时候交啊？",
+      "陈默还没来得及回答，大刘突然凑过来，对着手机喊：",
+      "大刘：阿姨！我们正在努力让他发财，您再宽限两天！",
+      "小胖也凑过来：",
+      "小胖：对！他以后发达了，我们给您介绍租客！",
+      "电话那头沉默两秒。",
+      "房东（电话音）：你们几个少贫嘴，记得按时交就行。",
+      "电话挂断。",
+      "所有人笑成一团。",
+      "陈默看着几个朋友，摇摇头。",
+      "陈默：你们真是……比催债的还积极。",
+      "老周：那当然，关键时刻不能让你一个人接电话。",
+      "大家又笑了起来。",
+      "镜头停留在陈默脸上，他低头笑着，眼里有一点感动。",
+    ] },
+    10: { kind: "chance", reward: 3200, lines: [
+      "同一个月接了个外包，甲方说“就再改最后一次”，他改了十七次，对方很满意，还多给两百。",
+    ] },
+    11: { kind: "chance", reward: 4500, lines: [
+      "快递网点还在手抄单号，他做了个打单小工具，还包一年售后。",
+    ] },
+  },
+];
+
+const config = {
+  years: [1984, 1999, 2012],
+  midLapYears: [null, 2005, 2018],
+  startingBalances: [500, 8000, 18000],
+  maxDiceFace: 6,
+  stepDuration: 235,
+  shops: [
+    {
+      6: [
+        { id: "huanyu-tv", name: "环宇电视机", price: 440 },
+      ],
+      12: [
+        { id: "chunlei-radio", name: "春雷牌收音机", price: 32 },
+      ],
+    },
+    {
+      6: [
+        { id: "peony-tv", name: "牡丹彩电", price: 1080 },
+        { id: "weili-washer", name: "威力洗衣机", price: 470 },
+        { id: "ronshen-fridge", name: "容声冰箱", price: 1130 },
+      ],
+      12: [
+        { id: "gree-ac", name: "格力空调", price: 2509 },
+        { id: "bbk-dvd", name: "步步高 DVD家庭影院", price: 1798 },
+        { id: "hisense-tv", name: "海信电视", price: 6699 },
+        { id: "haier-french-fridge", name: "海尔法式对开门冰箱", price: 6999 },
+      ],
+    },
+    {
+      6: [
+        { id: "tcl-fridge", name: "TCL冰箱", price: 2999 },
+        { id: "little-swan-washer", name: "小天鹅洗衣机", price: 2499 },
+      ],
+      12: [
+        { id: "midea-ac", name: "美的空调", price: 3599 },
+        { id: "tcl-x5-tv", name: "TCL X5电视", price: 7999 },
+      ],
+    },
+  ],
+};
+
+const iconFor = { start_finish: "home", chance: "chance", event: "event", home: "home", shop: "shop" };
+const boardScroll = document.querySelector("#board-scroll");
+const tiles = document.querySelector("#tiles");
+const arrows = document.querySelector("#arrows");
+const rollButton = document.querySelector("#roll");
+const settingsOpen = document.querySelector("#settings-open");
+const settingsDialog = document.querySelector("#audio-settings");
+const sfxInput = document.querySelector("#sfx-volume");
+const musicInput = document.querySelector("#music-volume");
+const sfxValue = document.querySelector("#sfx-value");
+const musicValue = document.querySelector("#music-value");
+const backgroundMusic = document.querySelector("#background-music");
+const coinsValue = document.querySelector("#coins");
+const coinsBadge = document.querySelector(".badge-coins");
+const status = document.querySelector("#status");
+const panel = document.querySelector("#panel");
+const panelBody = document.querySelector("#panel-content");
+const panelActions = document.querySelector("#panel-actions");
+const roomImage = document.querySelector("#room-image");
+const retry = document.querySelector("#room-retry");
+const storyDialog = document.querySelector("#story-dialog");
+const storyTitle = document.querySelector("#story-title");
+const storyBody = document.querySelector("#story-body");
+const storyPage = document.querySelector("#story-page");
+const storyMeasure = document.querySelector("#story-measure");
+const storyIcon = document.querySelector("#story-icon");
+const storyNext = storyDialog.querySelector(".story-next");
+const storyPageCount = document.querySelector("#story-page-count");
+const storyPageBack = document.querySelector("#story-page-back");
+const storyPageForward = document.querySelector("#story-page-forward");
+let storyView;
+const shopDialog = document.querySelector("#shop-dialog");
+const shopCoins = document.querySelector("#shop-coins");
+const shopProgress = document.querySelector("#shop-progress");
+const shopProducts = document.querySelector("#shop-products");
+const shopClose = document.querySelector("#shop-close");
+const shopSuccess = document.querySelector("#shop-success");
+const shopConfetti = document.querySelector("#shop-confetti");
+const shopError = document.querySelector("#shop-error");
+const shopEntryHint = document.querySelector("#shop-entry-hint");
+const adDialog = document.querySelector("#shop-ad");
+const adTitle = document.querySelector("#shop-ad-title");
+const adScreen = document.querySelector("#shop-ad-screen");
+const adPlay = document.querySelector("#shop-ad-play");
+const adExit = document.querySelector("#ad-exit");
+const adProgress = document.querySelector("#shop-ad-progress");
+const adStatus = document.querySelector("#shop-ad-status");
+const homeVideoDialog = document.querySelector("#home-video");
+const storyVideo = document.querySelector("#story-video-player");
+const storyVideoStatus = document.querySelector("#story-video-status");
+const storyVideoProgress = document.querySelector("#story-video-progress");
+const storyCompletion = document.querySelector("#story-completion");
+const storyRestart = document.querySelector("#story-restart");
+const lapTransition = document.querySelector("#lap-transition");
+const lapTransitionShade = document.querySelector("#lap-transition-shade");
+const lapTransitionTitle = document.querySelector("#lap-transition-title");
+const lapNumber = document.querySelector("#lap-number");
+const yearNumber = document.querySelector("#year");
+const exitRewind = document.querySelector("#exit-rewind");
+const diceStage = document.querySelector("#dice-stage");
+const diceCube = document.querySelector("#dice-cube");
+const diceResult = document.querySelector("#dice-result");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+const state = {
+  index: 0,
+  coins: config.startingBalances[0],
+  lap: 0,
+  year: config.years[0],
+  landedOnChanceSinceShop: false,
+  finished: false,
+  moving: false,
+  owned: new Set(),
+  journal: config.years.map(() => []),
+};
+const tileNodes = [];
+const lapHistory = config.years.map(() => ({ openingOwned: new Set(), complete: false }));
+let rewind;
+let shopVisit;
+let activeAd;
+let activeStoryVideo;
+let openingPending = true;
+let shopFeedbackTimer;
+let shopEntryHintTimer;
+let sfxVolume = 1;
+let musicVolume = 0.24;
+let pendingChanceReward = 0;
+let audioContext;
+let audioReady;
+
+const soundLevels = {
+  "roll": 0.55,
+  "dice-result": 0.50,
+  "pawn-land": 0.43,
+  "click": 0.45,
+  "chance-continue": 0.54,
+  "purchase-complete": 0.64,
+  "ad-watched": 0.55,
+  "next-lap": 0.70,
+  "page-turn": 0.62,
+};
+const soundBuffers = new Map();
+const nextLapDuration = 3962;
+
+function soundPath(name) {
+  return "assets/sfx/" + name + (name === "next-lap" ? ".wav" : ".mp3");
+}
+const playingSounds = new Map();
+
+function enableAudio() {
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context || sfxVolume === 0) return;
+  try {
+    audioContext ??= new Context();
+    audioReady = audioContext.resume().then(() => true, () => false);
+    for (const name of Object.keys(soundLevels)) {
+      if (soundBuffers.has(name)) continue;
+      const url = asset(soundPath(name));
+      soundBuffers.set(name, fetch(url)
+        .then(response => response.arrayBuffer())
+        .then(bytes => audioContext.decodeAudioData(bytes))
+        .catch(() => null));
+    }
+  } catch {
+    // Media-element playback remains available when Web Audio cannot initialize.
+  }
+}
+
+function stopCue(name) {
+  const playback = playingSounds.get(name);
+  if (!playback) return;
+  playingSounds.delete(name);
+  playback.stop?.();
+}
+
+async function playCue(name, trimEndMs = 0) {
+  if (sfxVolume === 0) return;
+  stopCue(name);
+  const playback = {};
+  playingSounds.set(name, playback);
+  const current = () => sfxVolume > 0 && playingSounds.get(name) === playback;
+  const cleanup = () => {
+    if (playingSounds.get(name) === playback) playingSounds.delete(name);
+  };
+  const volume = soundLevels[name];
+  const buffer = soundBuffers.get(name);
+  try {
+    if (buffer) {
+      const [decoded, ready] = await Promise.all([buffer, audioReady]);
+      if (!current()) return;
+      if (decoded && ready) {
+        const source = audioContext.createBufferSource();
+        const gain = audioContext.createGain();
+        source.buffer = decoded;
+        playback.setVolume = () => { gain.gain.value = volume * sfxVolume; };
+        playback.setVolume();
+        source.connect(gain).connect(audioContext.destination);
+        source.onended = cleanup;
+        source.start();
+        playback.stop = () => source.stop();
+        if (trimEndMs > 0) {
+          const stopAt = audioContext.currentTime
+            + Math.max(0.02, decoded.duration - trimEndMs / 1000);
+          gain.gain.setValueAtTime(gain.gain.value, Math.max(audioContext.currentTime, stopAt - 0.12));
+          gain.gain.linearRampToValueAtTime(0.0001, stopAt);
+          source.stop(stopAt + 0.02);
+        }
+        return;
+      }
+    }
+    const audio = new Audio(asset(soundPath(name)));
+    playback.setVolume = () => { audio.volume = volume * sfxVolume; };
+    playback.setVolume();
+    audio.onended = cleanup;
+    playback.stop = () => audio.pause();
+    await audio.play();
+    if (trimEndMs > 0) {
+      const scheduleTrim = () => {
+        if (!Number.isFinite(audio.duration) || audio.duration * 1000 <= trimEndMs) return;
+        setTimeout(() => {
+          if (playingSounds.get(name) !== playback) return;
+          audio.pause();
+          cleanup();
+        }, audio.duration * 1000 - trimEndMs);
+      };
+      if (Number.isFinite(audio.duration)) scheduleTrim();
+      else audio.addEventListener("loadedmetadata", scheduleTrim, { once: true });
+    }
+  } catch {
+    cleanup();
+  }
+}
+
+function syncMusic() {
+  backgroundMusic.volume = musicVolume * (lapTransition.open ? 0.38 : 1);
+  if (musicVolume === 0 || openingPending || homeVideoDialog.open) {
+    if (!backgroundMusic.paused) backgroundMusic.pause();
+  } else if (backgroundMusic.paused) {
+    backgroundMusic.play().catch(() => {});
+  }
+}
+
+function setLapMusic() {
+  backgroundMusic.pause();
+  backgroundMusic.src = asset("assets/music/era-" + config.years[state.lap] + ".wav");
+}
+
+const roomSources = [
+  roomImage.getAttribute("src"),
+  "assets/media/abdc038c856a71f6.png",
+  "assets/media/a5cf89c04108671b.png",
+];
+const storyMediaRoot = "待加入的视频/正式视频/故事 视频/";
+const openingVideo = "assets/media/fe066c28fdfaedaa.mp4";
+const homeVideos = [
+  { opening: "第一圈 “家”格/第1格.mp4", 3: "第一圈 “家”格/第4格.mp4", 9: "第一圈 “家”格/第10格.mp4", 0: "第一圈 “家”格/最后 重新回到第一格.mp4" },
+  { opening: "第二圈 “家”格/第1个家格.mp4", 8: "第二圈 “家”格/第2个家格.mp4", 0: "第二圈 “家”格/重新回到第1个家格.mp4" },
+  { opening: "第三圈 “家”格/1.mp4", 7: "第三圈 “家”格/2.mp4", 0: "第三圈 “家”格/重新回到第一格.mp4" },
+];
+const endingVideo = "三圈完全结束之后/大结尾.mp4";
+
+function storyMediaUrl(path) {
+  return (storyMediaRoot + path).split("/").map(encodeURIComponent).join("/");
+}
+
+function asset(path) {
+  return path;
+}
+
+function updateRoom() {
+  const source = roomSources[state.lap];
+  if (roomImage.getAttribute("src") !== source) roomImage.src = source;
+}
+
+function icon(name) {
+  const image = new Image();
+  image.src = asset("assets/icons/" + name + ".png");
+  image.alt = "";
+  return image;
+}
+
+const pawn = document.createElement("span");
+pawn.className = "player-pawn";
+pawn.setAttribute("aria-hidden", "true");
+const pawnImage = icon("player-pawn");
+pawnImage.addEventListener("error", () => { pawnImage.hidden = true; });
+pawn.append(pawnImage);
+
+function drawBoard() {
+  updateRoom();
+  tiles.replaceChildren();
+  tileNodes.length = 0;
+  const route = routes[state.lap];
+  for (const edge of ["top", "right", "bottom", "left"]) {
+    const track = document.createElement("ol");
+    track.className = "edge-track " + edge + (edge === "left" || edge === "right" ? " side" : "");
+    track.setAttribute("aria-label", { top: "上方", right: "右侧", bottom: "下方", left: "左侧" }[edge]);
+    for (const tile of route.filter(item => item.edge === edge)) {
+      const element = document.createElement("li");
+      element.className = "tile";
+      element.dataset.edge = tile.edge;
+      element.dataset.type = tile.type;
+      element.dataset.index = tile.index;
+      element.style.setProperty("--slot", tile.slot);
+      const label = document.createElement("span");
+      label.textContent = tile.label;
+      const arrow = document.createElement("span");
+      arrow.className = "step-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      element.append(icon(iconFor[tile.type]), label);
+      if (homeVideos[state.lap][tile.index]) {
+        const hint = document.createElement("small");
+        hint.className = "home-tile-hint";
+        hint.textContent = "经过自动播放";
+        const film = document.createElement("span");
+        film.className = "home-film-corner";
+        film.setAttribute("aria-hidden", "true");
+        element.append(hint, film);
+      }
+      element.append(arrow);
+      track.append(element);
+      tileNodes[tile.index] = element;
+    }
+    tiles.append(track);
+  }
+  arrows.replaceChildren();
+  for (const position of ["tl", "tr", "br", "bl"]) {
+    const arrow = document.createElement("span");
+    arrow.className = "step-arrow corner " + position;
+    arrows.append(arrow);
+  }
+}
+
+function announce(message) {
+  status.textContent = message;
+}
+
+function record(message) {
+  state.journal[state.lap].push(message);
+}
+
+function updateCoins() {
+  coinsValue.textContent = state.coins;
+}
+
+function showChanceReward(amount, origin) {
+  const badge = coinsBadge.getBoundingClientRect();
+  const x = badge.left + badge.width / 2;
+  const y = badge.top + badge.height / 2;
+  const amountLabel = document.createElement("span");
+  amountLabel.className = "chance-deposit";
+  amountLabel.setAttribute("aria-hidden", "true");
+  amountLabel.textContent = "+" + amount;
+  coinsBadge.append(amountLabel);
+  const flash = () => {
+    if (!reducedMotion.matches && typeof amountLabel.animate === "function") {
+      playMotion(amountLabel, [
+        { opacity: 0, transform: "translateY(4px)" },
+        { opacity: 1, transform: "translateY(0)", offset: 0.20 },
+        { opacity: 1, transform: "translateY(-3px)", offset: 0.75 },
+        { opacity: 0, transform: "translateY(-8px)" },
+      ], { duration: 900 }).then(() => amountLabel.remove());
+      playMotion(coinsValue, [{ scale: 1 }, { scale: 1.15 }, { scale: 1 }],
+        { duration: 360, easing: "ease-out" });
+    } else {
+      setTimeout(() => amountLabel.remove(), 900);
+    }
+  };
+  if (reducedMotion.matches || typeof amountLabel.animate !== "function") {
+    flash();
+    return;
+  }
+  amountLabel.hidden = true;
+  const startX = origin.left + origin.width / 2;
+  const startY = origin.top + origin.height / 2;
+  const flights = [-20, 0, 20].map((offset, index) => {
+    const coin = icon("coin");
+    coin.className = "chance-flying-coin";
+    coin.style.left = startX + offset + "px";
+    coin.style.top = startY + "px";
+    document.body.append(coin);
+    const dx = x - startX - offset;
+    const dy = y - startY;
+    return playMotion(coin, [
+      { transform: "translate(-50%, -50%) scale(.65)", opacity: 0.3 },
+      { transform: "translate(calc(-50% + " + dx * .32 + "px), calc(-50% + " + (dy * .52 - 33) + "px)) scale(1.04)",
+        opacity: 1, offset: 0.44 },
+      { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(.28)", opacity: .25 },
+    ], { duration: 500, delay: index * 60, easing: "cubic-bezier(.25,.45,.45,1)", fill: "backwards" })
+      .then(() => coin.remove());
+  });
+  Promise.all(flights).then(() => {
+    amountLabel.hidden = false;
+    flash();
+  });
+}
+
+function revealCurrent() {
+  const current = tileNodes[state.index];
+  for (const tile of tileNodes) {
+    const selected = tile === current;
+    tile.classList.toggle("current", selected);
+    if (selected) tile.setAttribute("aria-current", "location");
+    else tile.removeAttribute("aria-current");
+  }
+  if (boardScroll.scrollWidth <= boardScroll.clientWidth) return;
+  const scroller = boardScroll.getBoundingClientRect();
+  const tile = current.getBoundingClientRect();
+  const center = tile.left + tile.width / 2 - scroller.left - scroller.width / 2;
+  boardScroll.scrollTo({
+    left: boardScroll.scrollLeft + center,
+    behavior: reducedMotion.matches ? "instant" : "smooth",
+  });
+}
+
+const diceFaces = [
+  { number: 1, direction: "front", pips: [5], stop: [0, 0] },
+  { number: 2, direction: "top", pips: [1, 9], stop: [-90, 0] },
+  { number: 3, direction: "right", pips: [1, 5, 9], stop: [0, -90] },
+  { number: 4, direction: "left", pips: [1, 3, 7, 9], stop: [0, 90] },
+  { number: 5, direction: "bottom", pips: [1, 3, 5, 7, 9], stop: [90, 0] },
+  { number: 6, direction: "back", pips: [1, 3, 4, 6, 7, 9], stop: [0, 180] },
+];
+
+function drawDice() {
+  for (const face of diceFaces) {
+    const element = document.createElement("span");
+    element.className = "dice-face dice-face--" + face.direction;
+    for (const slot of face.pips) {
+      const pip = document.createElement("i");
+      pip.style.gridArea = Math.ceil(slot / 3) + " / " + ((slot - 1) % 3 + 1);
+      element.append(pip);
+    }
+    diceCube.append(element);
+  }
+}
+
+function waitFor(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function playMotion(element, frames, options) {
+  if (reducedMotion.matches || typeof element.animate !== "function") {
+    return Promise.resolve();
+  }
+  return element.animate(frames, options).finished.catch(() => {});
+}
+
+function turn(x, y) {
+  return "rotateX(" + x + "deg) rotateY(" + y + "deg)";
+}
+
+async function showDice(roll) {
+  const duration = 1780; // 动画加长 0.5s，揭示结果随之推迟
+  const [x, y] = diceFaces[roll - 1].stop;
+  const facing = turn(x, y);
+  diceStage.hidden = false;
+  diceResult.textContent = "";
+  diceCube.style.transform = facing;
+  let cuePlayed = false;
+  const revealCue = () => {
+    if (cuePlayed) return;
+    cuePlayed = true;
+    // 尾部截短 734ms：可听的结束点提前约 0.5s，旋律与点数揭示的对齐保持不变。
+    playCue("dice-result", 734);
+  };
+  const cueTimer = !reducedMotion.matches && typeof diceCube.animate === "function"
+    ? setTimeout(revealCue, duration - 300)
+    : undefined;
+  try {
+    await playMotion(diceCube, [
+      { transform: turn(x - 1440, y - 1440) },
+      { transform: facing },
+    ], { duration, easing: "cubic-bezier(.12,.67,.17,1)" });
+    revealCue();
+    diceResult.textContent = "掷出 " + roll + " 点";
+    announce(diceResult.textContent);
+    await waitFor(600);
+  } finally {
+    clearTimeout(cueTimer);
+    diceStage.hidden = true;
+  }
+}
+
+function nextMove() {
+  const route = routes[state.lap];
+  const nextShop = route.find(tile => tile.index > state.index && tile.type === "shop");
+  const departingStop = state.index === 0 || route[state.index].type === "shop";
+  let maximum = nextShop
+    ? Math.min(config.maxDiceFace, nextShop.index - state.index - Number(departingStop))
+    : config.maxDiceFace;
+  if (state.lap === 1 && nextShop && !state.landedOnChanceSinceShop) {
+    // Until a chance tile is landed on, the last chance before the shop is the furthest legal move.
+    const lastChance = route.slice(state.index + 1, nextShop.index).findLast(tile => tile.type === "chance");
+    maximum = Math.min(maximum, lastChance.index - state.index);
+  }
+  const roll = 1 + Math.floor(Math.random() * maximum);
+  return { roll, steps: Math.min(roll, route.length - state.index) };
+}
+
+async function movePawn() {
+  const previous = pawn.getBoundingClientRect();
+  state.index = (state.index + 1) % routes[state.lap].length;
+  const target = tileNodes[state.index];
+  target.append(pawn);
+  pawn.classList.add("hopping");
+  const destination = pawn.getBoundingClientRect();
+  const dx = previous.left - destination.left;
+  const dy = previous.top - destination.top;
+  try {
+    await playMotion(pawn, [
+      { transform: "translate(" + dx + "px," + dy + "px)" },
+      { transform: "translate(" + dx / 2 + "px," + (dy / 2 - 25) + "px) scale(1.09)" },
+      { transform: "translate(0,0)" },
+    ], { duration: config.stepDuration, easing: "ease-in-out" });
+  } finally {
+    pawn.classList.remove("hopping");
+  }
+  revealCurrent();
+  if (!reducedMotion.matches) playCue("pawn-land");
+}
+
+async function glowLanding() {
+  const tile = tileNodes[state.index];
+  tile.classList.add("landing");
+  if (reducedMotion.matches) playCue("pawn-land");
+  try {
+    await waitFor(reducedMotion.matches ? 100 : 460);
+  } finally {
+    tile.classList.remove("landing");
+  }
+}
+
+function paragraph(value) {
+  const node = document.createElement("p");
+  node.textContent = value;
+  return node;
+}
+
+function openPanel(title, content, actions = [], view = "") {
+  panel.dataset.view = view;
+  document.querySelector("#panel-title").textContent = title;
+  panelBody.replaceChildren(...content);
+  panelActions.replaceChildren();
+  for (const action of actions) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.clickSound = "";
+    button.textContent = action.label;
+    button.disabled = action.disabled ?? false;
+    if (action.primary) button.className = "primary";
+    button.addEventListener("click", action.run);
+    panelActions.append(button);
+  }
+  if (!panel.open) panel.showModal();
+  panelBody.scrollTop = 0;
+}
+
+function closePanel() {
+  panel.close();
+}
+
+
+function productArt(item, owned) {
+  const art = document.createElement("span");
+  art.className = "shop-product-art";
+  const image = new Image();
+  image.src = asset(item.image ?? "assets/shop/" + item.id + ".png");
+  image.alt = "";
+  art.append(image);
+  if (owned) {
+    const mark = document.createElement("span");
+    mark.className = "shop-product-mark";
+    mark.textContent = "✓";
+    mark.setAttribute("aria-hidden", "true");
+    art.append(mark);
+  }
+  return art;
+}
+
+function openInventory() {
+  if (state.moving || storyDialog.open || shopDialog.open) return;
+  const grid = document.createElement("div");
+  grid.className = "inventory-grid";
+  const products = config.shops.flatMap(shops => Object.values(shops).flat());
+  for (const item of products) {
+    const owned = state.owned.has(item.id);
+    const hasAd = Object.hasOwn(embedded, shopAdPath(item));
+    const card = document.createElement(hasAd ? "button" : "div");
+    card.className = "shop-product";
+    card.dataset.status = owned ? "owned" : "locked";
+
+    const name = document.createElement("strong");
+    name.className = "shop-product-name";
+    name.textContent = item.name;
+    const label = document.createElement("span");
+    label.className = "inventory-state";
+    label.textContent = (owned ? "已购置" : "未购置") + (hasAd ? " · 查看广告" : " · 暂无广告");
+    card.append(productArt(item, owned), name, label);
+    if (hasAd) {
+      card.type = "button";
+      card.addEventListener("click", () => {
+        if (!activeAd && !adDialog.open) startAd(item, true, card);
+      });
+    }
+    grid.append(card);
+  }
+  openPanel("家电清单", [grid], [], "inventory");
+}
+
+function openJournal() {
+  if (state.moving || storyDialog.open || shopDialog.open) return;
+  const journalState = rewind?.live ?? state;
+  const timeline = document.createElement("div");
+  for (let lap = 0; lap <= journalState.lap; lap += 1) {
+    const period = document.createElement("section");
+    period.className = "journal-period";
+    const title = document.createElement("h3");
+    title.textContent = config.years[lap] + " 年";
+    const entries = document.createElement("ol");
+    for (const message of journalState.journal[lap]) {
+      const entry = document.createElement("li");
+      entry.className = "journal-entry";
+      entry.textContent = message;
+      entries.append(entry);
+    }
+    period.append(title);
+    if (!rewind && lapHistory[lap].complete) {
+      const actions = document.createElement("div");
+      actions.className = "rewind-row";
+      const replay = document.createElement("button");
+      replay.className = "rewind-button";
+      replay.type = "button";
+      replay.textContent = "回溯";
+      replay.setAttribute("aria-label", "回溯第 " + (lap + 1) + " 圈");
+      replay.addEventListener("click", () => startRewind(lap));
+      actions.append(replay);
+      period.append(actions);
+    }
+    period.append(entries);
+    timeline.append(period);
+  }
+  openPanel("生活记录", [timeline], [], "journal");
+}
+
+function drawLapState() {
+  yearNumber.textContent = state.year;
+  lapNumber.textContent = (rewind ? "回溯 · " : "") + "第 " + (state.lap + 1) + " 圈";
+  exitRewind.hidden = !rewind;
+  rollButton.disabled = state.finished;
+  if (state.finished) rollButton.dataset.finished = "";
+  else delete rollButton.dataset.finished;
+  updateCoins();
+  setLapMusic();
+  syncMusic();
+  drawBoard();
+  tileNodes[state.index].append(pawn);
+  revealCurrent();
+}
+
+async function startRewind(lap) {
+  const history = lapHistory[lap];
+  if (!history?.complete || rewind || state.moving) return;
+  rewind = { live: { ...state } };
+  Object.assign(state, {
+    lap,
+    index: 0,
+    year: config.years[lap],
+    coins: config.startingBalances[lap],
+    owned: new Set(history.openingOwned),
+    journal: config.years.map(() => []),
+    landedOnChanceSinceShop: false,
+    finished: false,
+  });
+  record("起始存款" + state.coins + "元。");
+  closePanel();
+  drawLapState();
+  await openHomeVideo(homeVideos[lap].opening);
+  rollButton.focus({ preventScroll: true });
+  announce("回溯第 " + (lap + 1) + " 圈，从起点重新掷骰。");
+}
+
+function endRewind(completed = false) {
+  if (!rewind) return;
+  const live = rewind.live;
+  if (completed) live.journal[state.lap] = state.journal[state.lap];
+  Object.assign(state, live);
+  rewind = undefined;
+  drawLapState();
+  openJournal();
+  announce(completed ? "回溯已完成，生活记录已更新。" : "已返回当前进度。");
+}
+
+function drawShop() {
+  const { items, pending, watched, celebrating } = shopVisit;
+  const products = items.map(item => {
+    const owned = state.owned.has(item.id);
+    const viewed = watched.has(item.id);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "shop-product";
+    card.dataset.status = owned ? "owned" : viewed ? "watched" : "pending";
+    card.disabled = celebrating;
+
+    const art = productArt(item, owned);
+    const name = document.createElement("strong");
+    name.className = "shop-product-name";
+    name.textContent = item.name;
+    const label = document.createElement("span");
+    label.className = "shop-product-state";
+    const statusIcon = document.createElement("span");
+    statusIcon.className = "shop-product-state-icon";
+    statusIcon.setAttribute("aria-hidden", "true");
+    statusIcon.textContent = owned || viewed ? "✓" : "";
+    label.append(statusIcon, owned ? "已购置" : viewed ? "已看完" : "待观看");
+    card.append(art, name);
+    if (item.price !== undefined) {
+      const price = document.createElement("span");
+      price.className = "shop-product-price";
+      price.textContent = item.price + " 元";
+      card.append(price);
+    }
+    card.append(label);
+    if (owned || viewed) {
+      const priceText = item.price !== undefined ? "，" + item.price + " 元" : "";
+      card.setAttribute("aria-label", item.name + priceText + "，复看广告");
+    }
+    card.addEventListener("click", () => {
+      if (activeAd || adDialog.open || card.disabled) return;
+      startAd(item, owned || viewed, card);
+    });
+    return card;
+  });
+  shopProducts.replaceChildren(...products);
+  shopCoins.textContent = state.coins;
+  shopProgress.textContent = pending.length ? "已看 " + watched.size + "/" + pending.length : "已全部购置";
+  shopClose.hidden = !canLeaveShop();
+}
+
+function clearShopFeedback() {
+  clearTimeout(shopFeedbackTimer);
+  shopSuccess.replaceChildren();
+  shopConfetti.hidden = true;
+  shopConfetti.replaceChildren();
+  shopDialog.classList.remove("celebrate");
+}
+
+function canLeaveShop() {
+  return Boolean(shopVisit && !shopVisit.celebrating);
+}
+
+function openShop(index) {
+  if (shopDialog.open) return;
+  const items = config.shops[state.lap][index];
+  const pending = items.filter(item => !state.owned.has(item.id));
+  shopVisit = { items, pending, watched: new Set(), settled: pending.length === 0, celebrating: false };
+  clearShopFeedback();
+  shopError.hidden = true;
+  drawShop();
+  shopDialog.showModal();
+  clearTimeout(shopEntryHintTimer);
+  shopEntryHint.hidden = false;
+  shopEntryHintTimer = setTimeout(() => { shopEntryHint.hidden = true; }, 3200);
+  focusShop();
+}
+
+function focusShop() {
+  const target = shopProducts.querySelector('button[data-status="pending"]:enabled') ?? shopClose;
+  target?.focus({ preventScroll: true });
+}
+
+async function settleShop() {
+  const { pending, watched } = shopVisit;
+  if (shopVisit.settled || watched.size !== pending.length) return;
+  const total = pending.reduce((sum, item) => sum + item.price, 0);
+  if (state.coins < total) {
+    shopError.textContent = "本店合计 " + total + " 元，当前存款 " + state.coins + " 元。余额不足，可以离店。";
+    shopError.hidden = false;
+    return;
+  }
+
+  shopVisit.settled = true;
+  shopVisit.celebrating = true;
+  state.coins -= total;
+  const names = pending.map(item => {
+    state.owned.add(item.id);
+    return item.name;
+  });
+  updateCoins();
+  record("购置了" + names.join("、") + "，存款扣除 " + total + "。");
+  drawShop();
+  shopDialog.classList.add("celebrate");
+  playCue("purchase-complete");
+  if (!reducedMotion.matches) {
+    burstConfetti();
+    await waitFor(320);
+  }
+  const title = document.createElement("strong");
+  title.textContent = "全部购置成功";
+  const cost = document.createElement("span");
+  cost.textContent = "存款已扣除 " + total;
+  shopSuccess.replaceChildren(title, cost);
+  shopVisit.celebrating = false;
+  shopFeedbackTimer = setTimeout(clearShopFeedback, 1600);
+}
+
+function burstConfetti() {
+  const colors = ["#bf6744", "#f4cd75", "#859359", "#fff3cd", "#7299a0"];
+  const pieces = Array.from({ length: 30 }, (_, index) => {
+    const ribbon = document.createElement("span");
+    const angle = index * 2.39996;
+    const distance = 87 + (index % 7) * 22;
+    ribbon.style.setProperty("--burst-x", (Math.cos(angle) * distance).toFixed(1) + "px");
+    ribbon.style.setProperty("--burst-y", (Math.sin(angle) * distance).toFixed(1) + "px");
+    ribbon.style.setProperty("--burst-color", colors[index % colors.length]);
+    ribbon.style.setProperty("--burst-turn", (index * 57) + "deg");
+    return ribbon;
+  });
+  shopConfetti.replaceChildren(...pieces);
+  shopConfetti.hidden = false;
+}
+
+function playAd() {
+  const session = activeAd;
+  if (!session) return;
+  session.video.play().catch(() => {
+    if (session === activeAd && !session.failed) adStatus.textContent = "点击播放继续观看";
+  });
+}
+
+function closeAd(session) {
+  activeAd = null;
+  session.events.abort();
+  session.video.pause();
+  adDialog.close();
+  adScreen.replaceChildren();
+  session.invoker.focus({ preventScroll: true });
+}
+
+function showStoryVideo(source, { title, showCompletion = false }) {
+  return new Promise(resolve => {
+    activeStoryVideo = { source, showCompletion, resolve };
+    homeVideoDialog.setAttribute("aria-label", title);
+    storyVideo.hidden = false;
+    storyVideoStatus.hidden = true;
+    storyVideoProgress.hidden = true;
+    storyCompletion.hidden = true;
+    homeVideoDialog.showModal();
+    syncMusic();
+    storyVideo.src = source;
+    playStoryVideo();
+  });
+}
+
+function playStoryVideo() {
+  const session = activeStoryVideo;
+  if (!session || storyVideo.hidden || !storyVideo.paused) return;
+  if (storyVideo.error) storyVideo.load();
+  storyVideo.play().catch(() => {
+    if (activeStoryVideo !== session || !homeVideoDialog.open || storyVideo.error || !storyVideo.paused) return;
+    showStoryVideoStatus("轻触画面开始观看");
+  });
+}
+
+function showStoryVideoStatus(message) {
+  storyVideoStatus.textContent = message;
+  storyVideoStatus.hidden = false;
+  storyVideoStatus.focus({ preventScroll: true });
+}
+
+function openHomeVideo(path) {
+  if (!path) return;
+  return showStoryVideo(storyMediaUrl(path), { title: "家的故事" });
+}
+
+async function startOpeningStory() {
+  await showStoryVideo(openingVideo, { title: "开场视频" });
+  await openHomeVideo(homeVideos[0].opening);
+  openingPending = false;
+  document.body.classList.remove("opening-story");
+  rollButton.disabled = false;
+  rollButton.focus({ preventScroll: true });
+  syncMusic();
+}
+
+function updateStoryVideoProgress() {
+  const { duration, currentTime } = storyVideo;
+  const available = Boolean(activeStoryVideo && !storyVideo.hidden && !storyVideo.error && Number.isFinite(duration) && duration > 0);
+  storyVideoProgress.hidden = !available;
+  if (!available) return;
+  storyVideoProgress.max = String(duration);
+  storyVideoProgress.value = String(currentTime);
+}
+
+for (const event of ["loadedmetadata", "durationchange", "timeupdate"]) {
+  storyVideo.addEventListener(event, updateStoryVideoProgress);
+}
+storyVideoProgress.addEventListener("input", () => {
+  if (!storyVideoProgress.hidden) storyVideo.currentTime = storyVideoProgress.valueAsNumber;
+});
+homeVideoDialog.addEventListener("click", event => {
+  if (event.target !== storyVideoProgress) playStoryVideo();
+});
+homeVideoDialog.addEventListener("keydown", event => {
+  if (storyVideoStatus.hidden || (event.key !== "Enter" && event.key !== " ")) return;
+  event.preventDefault();
+  playStoryVideo();
+});
+storyRestart.addEventListener("click", () => window.location.reload());
+storyVideo.addEventListener("contextmenu", event => event.preventDefault());
+storyVideo.addEventListener("playing", () => {
+  storyVideoStatus.hidden = true;
+});
+storyVideo.addEventListener("ended", () => {
+  if (!activeStoryVideo || !storyVideo.ended || !homeVideoDialog.open) return;
+  if (!activeStoryVideo.showCompletion) {
+    homeVideoDialog.close();
+    return;
+  }
+  storyVideo.hidden = true;
+  storyVideoStatus.hidden = true;
+  storyVideoProgress.hidden = true;
+  homeVideoDialog.setAttribute("aria-label", "体验结束");
+  storyCompletion.hidden = false;
+  storyRestart.focus({ preventScroll: true });
+});
+storyVideo.addEventListener("error", () => {
+  if (!activeStoryVideo?.source || !homeVideoDialog.open) return;
+  storyVideoProgress.hidden = true;
+  showStoryVideoStatus("视频暂时无法加载，轻触画面重试");
+});
+homeVideoDialog.addEventListener("cancel", event => {
+  if (activeStoryVideo?.source) event.preventDefault();
+});
+homeVideoDialog.addEventListener("close", () => {
+  const session = activeStoryVideo;
+  if (!session) return;
+  activeStoryVideo = undefined;
+  if (session.source) {
+    storyVideo.pause();
+    storyVideo.removeAttribute("src");
+    storyVideo.load();
+  }
+  syncMusic();
+  session.resolve();
+});
+
+async function startNextLap() {
+  const nextLap = state.lap + 1;
+  const nextLabel = "第 " + (nextLap + 1) + " 圈";
+  const nextYear = config.years[nextLap];
+  const welcome = "欢迎进入" + nextYear + "年。";
+  lapTransitionTitle.textContent = welcome;
+  lapTransition.showModal();
+  document.body.classList.add("year-transition-active");
+  lapTransitionShade.hidden = false;
+  announce(welcome);
+  playCue("next-lap");
+  syncMusic();
+  const changingNumbers = [yearNumber, coinsValue];
+  const startedAt = performance.now();
+  try {
+    await Promise.all([
+      playMotion(lapTransition, [
+        { opacity:0, transform:"translateY(12px) scale(.95)" },
+        { opacity:1, transform:"translateY(0) scale(1)" },
+      ], { duration:360, easing:"ease-out" }),
+      ...changingNumbers.map(number => playMotion(number, [
+        { opacity:1, transform:"translateY(0)" },
+        { opacity:0, transform:"translateY(-7px)" },
+      ], { duration:360, easing:"ease-in" })),
+    ]);
+    state.lap = nextLap;
+    state.year = nextYear;
+    lapHistory[nextLap].openingOwned = new Set(state.owned);
+    state.landedOnChanceSinceShop = false;
+    state.coins = config.startingBalances[nextLap];
+    record("开启新一圈，起始存款" + state.coins + "元。");
+    yearNumber.textContent = nextYear;
+    updateCoins();
+    for (const number of changingNumbers) {
+      playMotion(number, [
+        { opacity:0, transform:"translateY(7px)" },
+        { opacity:1, transform:"translateY(0)" },
+      ], { duration:280, easing:"ease-out" });
+    }
+    setLapMusic();
+    syncMusic();
+    drawBoard();
+    tileNodes[0].append(pawn);
+    lapNumber.textContent = nextLabel;
+    revealCurrent();
+    await waitFor(Math.max(0, nextLapDuration - (performance.now() - startedAt)));
+    await playMotion(lapTransition, [
+      { opacity:1 },
+      { opacity:0 },
+    ], { duration:220, easing:"ease-in" });
+  } finally {
+    lapTransition.close();
+    lapTransitionShade.hidden = true;
+    document.body.classList.remove("year-transition-active");
+    syncMusic();
+  }
+  await openHomeVideo(homeVideos[nextLap].opening);
+  announce(nextLabel + "开始，当前年份" + nextYear + "年，起始存款" + state.coins + "元。");
+}
+
+function shopAdPath(item) {
+  return "assets/shop/" + item.id + "-demo.mp4";
+}
+
+function startAd(item, replay, invoker) {
+  activeAd?.events.abort();
+  const video = document.createElement("video");
+  const events = new AbortController();
+  const session = { item, video, events, replay, invoker, failed: false };
+  activeAd = session;
+  video.playsInline = true;
+  video.preload = "auto";
+  video.setAttribute("aria-label", item.name + "广告视频");
+  const options = { signal: events.signal };
+  video.addEventListener("timeupdate", () => {
+    if (Number.isFinite(video.duration) && video.duration > 0) {
+      adProgress.value = video.currentTime / video.duration;
+    }
+  }, options);
+  video.addEventListener("playing", () => {
+    adPlay.textContent = "暂停";
+    adStatus.textContent = "播放中";
+  }, options);
+  video.addEventListener("pause", () => {
+    if (session.failed || video.ended) return;
+    adPlay.textContent = "播放";
+    adStatus.textContent = "已暂停";
+  }, options);
+  video.addEventListener("error", () => {
+    session.failed = true;
+    adPlay.textContent = "重试";
+    adStatus.textContent = "视频加载失败，可以重新播放。";
+  }, options);
+  video.addEventListener("ended", async () => {
+    if (activeAd !== session || session.failed || !video.ended || !adDialog.open) return;
+    playCue("ad-watched");
+    closeAd(session);
+    if (session.replay) return;
+    shopVisit.watched.add(item.id);
+    await settleShop();
+    drawShop();
+    focusShop();
+  }, options);
+
+  adTitle.textContent = item.name + "广告";
+  adExit.textContent = replay ? "退出复看" : "关闭广告";
+  adPlay.textContent = "播放";
+  adProgress.value = 0;
+  adStatus.textContent = "正在加载";
+  adScreen.replaceChildren(video);
+  if (!adDialog.open) adDialog.showModal();
+  adPlay.focus({ preventScroll: true });
+  video.src = asset(shopAdPath(item));
+  playAd();
+}
+
+function storyBlock(block) {
+  const node = document.createElement("p");
+  if (block.reward) node.className = "story-reward";
+  else if (block.continuation) node.className = "story-continuation";
+  else if (block.text.startsWith("场景：")) node.className = "story-scene";
+  node.textContent = block.text;
+  return node;
+}
+
+function storyBreak(characters, limit) {
+  const closing = "，。！？；：、…）》〉】』」”’〕］）％,.!?;:)]}";
+  const opening = "（《〈【『「“‘〔［([{";
+  const sentenceEnds = "。！？…!?";
+  const clauseEnds = "，；：、,;:";
+  let sentence;
+  let clause;
+  let safe;
+  for (let index = limit; index > 0; index -= 1) {
+    const before = characters[index - 1];
+    const after = characters[index];
+    if (opening.includes(before) || (after && closing.includes(after))) continue;
+    safe ??= index;
+    const nearEnd = index > limit - 16 && index >= Math.ceil(limit * .72);
+    if (!nearEnd) break;
+    let punctuation = index - 1;
+    while (punctuation > 0 && "）》〉】』」”’〕］)]}".includes(characters[punctuation])) punctuation -= 1;
+    if (sentenceEnds.includes(characters[punctuation])) sentence ??= index;
+    if (clauseEnds.includes(characters[punctuation])) clause ??= index;
+  }
+  return sentence ?? clause ?? safe ?? limit;
+}
+
+function splitStoryPages(blocks, height) {
+  const pages = [];
+  let page = [];
+  let offset = 0;
+  const fits = () => storyMeasure.getBoundingClientRect().height <= height;
+
+  function finishPage() {
+    if (page.length) pages.push(page);
+    page = [];
+    storyMeasure.replaceChildren();
+  }
+
+  for (const block of blocks) {
+    let remaining = block.text;
+    let continuation = false;
+    while (remaining.length) {
+      const part = { ...block, text: remaining, offset, continuation };
+      const node = storyBlock(part);
+      storyMeasure.append(node);
+      if (fits()) {
+        page.push(part);
+        offset += remaining.length;
+        break;
+      }
+      if (page.length) {
+        finishPage();
+        continue;
+      }
+
+      // A paragraph taller than the page needs a typographic break.
+      const characters = Array.from(remaining);
+      let low = 1;
+      let high = characters.length - 1;
+      while (low < high) {
+        const middle = Math.ceil((low + high) / 2);
+        node.textContent = characters.slice(0, middle).join("");
+        if (fits()) low = middle;
+        else high = middle - 1;
+      }
+      part.text = characters.slice(0, storyBreak(characters, low)).join("");
+      page.push(part);
+      offset += part.text.length;
+      remaining = remaining.slice(part.text.length);
+      continuation = true;
+      finishPage();
+    }
+  }
+  finishPage();
+  return pages;
+}
+
+function renderStoryPage() {
+  const { page, pages } = storyView;
+  storyPage.replaceChildren(...pages[page].map(storyBlock));
+  storyPageCount.hidden = pages.length < 2;
+  storyPageCount.textContent = (page + 1) + " / " + pages.length;
+  storyPageBack.hidden = page === 0;
+  storyPageForward.hidden = page === pages.length - 1;
+  storyNext.hidden = !storyPageForward.hidden;
+}
+
+function layoutStory() {
+  if (!storyView || !storyDialog.open) return;
+  const { width, height } = storyBody.getBoundingClientRect();
+  if (!width || !height || (storyView.width === width && storyView.height === height)) return;
+  storyView.width = width;
+  storyView.height = height;
+  const anchor = storyView.pages[storyView.page]?.[0].offset ?? 0;
+  storyView.pages = splitStoryPages(storyView.blocks, height);
+  storyView.page = Math.max(0, storyView.pages.findLastIndex(page => page[0].offset <= anchor));
+  renderStoryPage();
+}
+
+function turnStoryPage(direction) {
+  if (!storyView || !storyDialog.open) return;
+  const next = storyView.page + direction;
+  if (next < 0 || next >= storyView.pages.length) return;
+  storyView.page = next;
+  storyPage.getAnimations().forEach(animation => animation.cancel());
+  renderStoryPage();
+  playCue("page-turn");
+  playMotion(storyPage, [
+    { opacity:0, transform:"translateX(" + direction * 14 + "px) rotateY(" + direction * -6 + "deg)" },
+    { opacity:1, transform:"translateX(0) rotateY(0)" },
+  ], { duration:240, easing:"ease-out" });
+  const control = direction < 0 && !storyPageBack.hidden ? storyPageBack
+    : storyPageForward.hidden ? storyNext : storyPageForward;
+  control.focus({ preventScroll: true });
+}
+
+function openStory(card, result) {
+  if (storyDialog.open || panel.open) return;
+  storyDialog.dataset.kind = card.kind;
+  storyTitle.textContent = card.kind === "chance" ? "机会" : "事件";
+  storyIcon.hidden = false;
+  storyIcon.src = asset("assets/icons/" + card.kind + ".png");
+  const blocks = card.lines.map(text => ({ text }));
+  if (result) blocks.push({ text: result, reward: true });
+  storyView = { blocks, page: 0, pages: [] };
+  storyPage.replaceChildren();
+  storyMeasure.replaceChildren();
+  storyDialog.showModal();
+  layoutStory();
+  (storyPageForward.hidden ? storyNext : storyPageForward).focus({ preventScroll: true });
+}
+
+function resolveTile(tile, roll) {
+  const prefix = "掷出 " + roll + " 点，到达" + tile.label + "。";
+  const card = storyCards[state.lap][tile.index];
+  if (card) {
+    let result;
+    if (card.kind === "chance") {
+      state.landedOnChanceSinceShop = true;
+      const reward = card.reward;
+      state.coins += reward;
+      pendingChanceReward = reward;
+      result = "存款增加" + reward + "元。";
+    }
+    record(tile.label + "\n" + card.lines.join("\n") + (result ? "\n" + result : ""));
+    announce(prefix + (result ?? ""));
+    openStory(card, result);
+  } else if (tile.type === "shop") {
+    state.landedOnChanceSinceShop = false;
+    announce(prefix);
+    record("进入家电商店。");
+    openShop(tile.index);
+  }
+}
+
+async function rollDice() {
+  if (openingPending || homeVideoDialog.open || state.finished || state.moving || panel.open || storyDialog.open || shopDialog.open || settingsDialog.open) return;
+  const { roll, steps } = nextMove();
+  enableAudio();
+  playCue("roll");
+  state.moving = true;
+  rollButton.disabled = true;
+  settingsOpen.disabled = true;
+  try {
+    await showDice(roll);
+    for (let count = 1; count <= steps; count += 1) {
+      await movePawn();
+      if (count === steps) await glowLanding();
+      const tile = routes[state.lap][state.index];
+      if (tile.type === "home" || tile.type === "start_finish") {
+        await openHomeVideo(homeVideos[state.lap][tile.index]);
+        const milestone = config.midLapYears[state.lap];
+        if (tile.type === "home" && milestone && milestone !== state.year) {
+          state.year = milestone;
+          yearNumber.textContent = milestone;
+          record("进入" + milestone + "年。");
+          announce("进入" + milestone + "年。");
+        }
+      }
+    }
+    if (state.index === 0) {
+      record("完成第 " + (state.lap + 1) + " 圈。");
+      if (rewind) {
+        endRewind(true);
+        return;
+      }
+      lapHistory[state.lap].complete = true;
+      if (state.lap < routes.length - 1) {
+        await startNextLap();
+      } else {
+        state.finished = true;
+        rollButton.dataset.finished = "";
+        await showStoryVideo(storyMediaUrl(endingVideo), { title: "片尾", showCompletion: true });
+      }
+    } else {
+      resolveTile(routes[state.lap][state.index], roll);
+    }
+  } finally {
+    state.moving = false;
+    rollButton.disabled = state.finished;
+    settingsOpen.disabled = false;
+    if (!panel.open && !storyDialog.open && !shopDialog.open) rollButton.focus({ preventScroll: true });
+  }
+}
+
+function showRoomError() {
+  retry.hidden = false;
+}
+
+yearNumber.textContent = config.years[0];
+record("开启第一圈，起始存款" + state.coins + "元。");
+setLapMusic();
+drawBoard();
+drawDice();
+tileNodes[0].append(pawn);
+revealCurrent();
+updateCoins();
+rollButton.addEventListener("click", rollDice);
+exitRewind.addEventListener("click", () => {
+  if (!state.moving && !homeVideoDialog.open) endRewind();
+});
+settingsOpen.addEventListener("click", () => {
+  if (!state.moving && !settingsDialog.open) settingsDialog.showModal();
+});
+settingsDialog.addEventListener("close", () => settingsOpen.focus({ preventScroll: true }));
+sfxInput.addEventListener("input", () => {
+  sfxVolume = Number(sfxInput.value) / 100;
+  sfxValue.textContent = sfxInput.value + "%";
+  if (sfxVolume === 0) {
+    for (const name of playingSounds.keys()) stopCue(name);
+  } else {
+    enableAudio();
+    for (const playback of playingSounds.values()) playback.setVolume?.();
+  }
+});
+musicInput.addEventListener("input", () => {
+  musicVolume = Number(musicInput.value) / 100;
+  musicValue.textContent = musicInput.value + "%";
+  syncMusic();
+});
+document.querySelector("#inventory").addEventListener("click", openInventory);
+document.querySelector("#journal").addEventListener("click", openJournal);
+document.querySelector("[data-close]").addEventListener("click", closePanel);
+storyIcon.addEventListener("error", () => { storyIcon.hidden = true; });
+new ResizeObserver(layoutStory).observe(storyBody);
+storyPageBack.addEventListener("click", () => turnStoryPage(-1));
+storyPageForward.addEventListener("click", () => turnStoryPage(1));
+storyDialog.addEventListener("keydown", event => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  turnStoryPage(event.key === "ArrowLeft" ? -1 : 1);
+});
+for (const button of storyDialog.querySelectorAll("[data-story-dismiss]")) {
+  button.addEventListener("click", () => {
+    if (isChanceContinue(button)) {
+      const origin = button.getBoundingClientRect();
+      const amount = pendingChanceReward;
+      pendingChanceReward = 0;
+      updateCoins();
+      playCue("chance-continue");
+      storyDialog.close();
+      if (amount > 0) showChanceReward(amount, origin);
+      return;
+    }
+    storyDialog.close();
+  });
+}
+storyDialog.addEventListener("close", () => {
+  storyView = undefined;
+  if (pendingChanceReward) {
+    pendingChanceReward = 0;
+    updateCoins();
+  }
+  rollButton.focus({ preventScroll: true });
+});
+function isChanceContinue(button) {
+  return button === storyNext && storyDialog.dataset.kind === "chance";
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  syncMusic();
+  enableAudio();
+  if (button.dataset.clickSound !== undefined && !isChanceContinue(button)) playCue("click");
+}, { capture: true });
+
+shopClose.addEventListener("click", () => {
+  if (canLeaveShop()) shopDialog.close();
+});
+shopDialog.addEventListener("cancel", event => {
+  if (!canLeaveShop()) event.preventDefault();
+});
+shopDialog.addEventListener("close", () => {
+  clearTimeout(shopEntryHintTimer);
+  shopEntryHint.hidden = true;
+  clearShopFeedback();
+  rollButton.focus({ preventScroll: true });
+});
+adExit.addEventListener("click", () => {
+  if (activeAd) closeAd(activeAd);
+});
+adDialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  if (activeAd) closeAd(activeAd);
+});
+adPlay.addEventListener("click", () => {
+  if (!activeAd) return;
+  if (activeAd.failed) startAd(activeAd.item, activeAd.replay, activeAd.invoker);
+  else if (activeAd.video.paused) playAd();
+  else activeAd.video.pause();
+});
+lapTransition.addEventListener("cancel", event => event.preventDefault());
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) activeAd?.video.pause();
+});
+panel.addEventListener("click", event => {
+  if (event.target === panel) closePanel();
+});
+roomImage.addEventListener("error", showRoomError);
+roomImage.addEventListener("load", () => { retry.hidden = true; });
+if (roomImage.complete && !roomImage.naturalWidth) showRoomError();
+retry.addEventListener("click", () => {
+  retry.hidden = true;
+  roomImage.src = roomSources[state.lap];
+});
+rollButton.disabled = true;
+startOpeningStory();
+
+</script>
+</body>
+</html>
